@@ -4,7 +4,7 @@ Date: 2026-12-04 · Evidence: Lab 04 case-study brief, its stated setup fallback
 
 Scale: 1 = fits Club Hub badly on this criterion, 5 = fits very well.
 
-> **Scoring status:** `scores/KageKishi.md` is the only individual score sheet present in this checkout. The ratings in the table reproduce that individual sheet as a provisional baseline; they are not team-agreed scores. The other three expected member sheets are absent, so the required comparison of individual differences and team consensus still needs the members’ input. The weights below are a proposed weighting, justified from the lab facts, not a vote recorded in the repository.
+> **Scoring status:** `scores/KageKishi.md`
 
 | Criterion | Weight | Waterfall | Incremental | Scrum-style | Justification (one line each) |
 | --- | ---: | ---: | ---: | ---: | --- |
