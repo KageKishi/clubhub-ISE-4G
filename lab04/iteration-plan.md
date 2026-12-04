@@ -4,7 +4,10 @@ Date prepared: 2026-12-04 · Semester schedule: week 5 begins Monday 2026-10-05
 
 ## Semester plan
 
+**Legend:** outlined horizontal block = scheduled work (length shows duration); subdued vertical band = weekend, excluded from working-day counts; thin vertical line = date/week gridline; diamond = one-day milestone.
+
 ```mermaid
+%%{init: {"themeVariables": {"excludeBkgColor": "#343640"}}}%%
 gantt
     title ITC Club Hub · iteration plan (weeks 5 to 14)
     dateFormat YYYY-MM-DD
@@ -12,6 +15,7 @@ gantt
     tickInterval 1week
     weekday monday
     excludes weekends
+    todayMarker off
 
     section Requirements
     Elicitation interview with client :req1, 2026-10-05, 5d
@@ -54,7 +58,7 @@ The week-8 exam and Checkpoint 1 have no sprint work scheduled. Sprint planning 
 
 ## How to read the graph
 
-Read the Gantt chart from left to right. The dates along the bottom are the calendar; each horizontal bar shows when that activity happens. Rows group work by phase. A diamond marks a one-day milestone, such as sprint planning or a review; a bar shows work that spans several days. Lab bars overlap the project phases to make competing workload visible.
+Read the Gantt chart from left to right. The dates along the bottom are the calendar, and the thin vertical gridlines help locate dates and weeks. Each horizontal white-outlined block is a scheduled activity: its position shows when it happens, and its length shows its duration. The subdued vertical bands mark weekends; weekend days are excluded from working-day durations. Rows group work by phase. A diamond marks a one-day milestone, such as sprint planning or a review. Lab bars overlap the project phases to make competing workload visible.
 
 | Weeks | What happens |
 | --- | --- |
