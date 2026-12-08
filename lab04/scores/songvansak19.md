@@ -3,13 +3,13 @@ Date: 2026-12-04 · Scale: 1 = fits Club Hub badly on this criterion, 5 = fits v
 
 These are the earlier proposed ratings restored at my request. I had already seen a teammate’s sheet, so these should not be represented as scores submitted before discussion.
 
-| Criterion | Waterfall | Incremental | Scrum-style |
-| --- | ---: | ---: | ---: |
-| Requirements stability | 2 | 4 | 5 |
-| Client availability | 2 | 3 | 4 |
-| Team experience | 2 | 4 | 4 |
-| Deadline (week 14) | 2 | 4 | 5 |
-| Risk | 2 | 4 | 5 |
+| Criterion              | Waterfall | Incremental | Scrum-style |
+| ---------------------- | --------: | ----------: | ----------: |
+| Requirements stability |         2 |           4 |           5 |
+| Client availability    |         2 |           3 |           4 |
+| Team experience        |         2 |           4 |           4 |
+| Deadline (week 14)     |         2 |           4 |           5 |
+| Risk                   |         2 |           4 |           5 |
 
 ## Notes behind my scores
 
