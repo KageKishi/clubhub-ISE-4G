@@ -1,1 +1,26 @@
-.
+flowchart TD
+    PB[("Product Backlog<br/>Role: Product Owner")]
+    REQ["Requirements Phase (Weeks 5–6)<br/>Role: Product Owner"]
+    MOD["Modelling (Week 7)<br/>Role: Software Architect"]
+    CP1{"Checkpoint 1 (Week 8)<br/>Role: Product Owner & Architect"}
+    PLAN["Sprint Planning<br/>Role: Product Owner"]
+    DEV["Development and Testing<br/>Role: Lead Developer & QA Lead"]
+    REV["Sprint Review<br/>Role: Product Owner"]
+    RETRO["Sprint Retrospective<br/>Role: All Team Members"]
+    MORE{"More Sprints Needed?<br/>Role: Product Owner"}
+    HARD["Hardening (Week 13)<br/>Role: QA Lead & Release Lead"]
+    SUB["Submission (Week 14)<br/>Role: Release Lead"]
+
+    PB --> REQ
+    REQ --> MOD
+    MOD --> CP1
+    CP1 -->|Approved| PLAN
+    CP1 -->|Rework| MOD
+    PLAN --> DEV
+    DEV --> REV
+    REV -.->|"New / Refined Stories"| PB
+    REV --> RETRO
+    RETRO --> MORE
+    MORE -->|Yes| PLAN
+    MORE -->|No| HARD
+    HARD --> SUB
