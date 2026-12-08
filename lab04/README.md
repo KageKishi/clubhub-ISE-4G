@@ -6,7 +6,7 @@ Version 1.0 · 2026-12-02 · Authors: Keo Vimeanrathbosba, Song Vansak, Lor Heng
 | File | Task | Description |
 | --- | --- | --- |
 | `fundamental-activities.md` | 1 | Four fundamental activities, leads, semester weeks, artifacts, 12207 mapping, and loops |
-| `scores/*.md` | 2 | Individual process scores (`KageKishi.md`, `keovimeanrathbosba-dev.md`, `songvansak19.md`, `visal-rg.md`) |
+| `scores/*.md` | 2 | Individual process scores (`KageKishi.md`, `keovimeanrathbosba.md`, `songvansak19.md`, `visal-rg.md`) |
 | `process-comparison.md` | 2 | Team weighted comparison of Waterfall, Incremental, and Scrum-style with sensitivity check |
 | `process-decision.md`, `process.mmd` | 3 | PDR-001 and the process diagram |
 | `iteration-plan.md` | 4 | Sprint/iteration plan |

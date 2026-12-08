@@ -2,7 +2,7 @@
 
 Date: 2026-12-04 · Scale: 1 = fits Club Hub badly on this criterion, 5 = fits very well.
 
-> **Status:** All four individual score sheets are present: `scores/KageKishi.md`, `scores/songvansak19.md`, `scores/keovimeanrathbosba.md`, and `scores/visal-rg.md`. Song’s ratings were restored after viewing KageKishi’s sheet, so they are not an independent pre-discussion submission. The team ratings below are provisional averages rounded to the nearest whole number (0.5 rounds up), not a recorded team vote. The team must discuss the marked gaps and approve its final weights and scores.
+> **Status:** Approved by Team `clubhub-ISE-4G` (`2026-12-08`). All four individual score sheets are present: `scores/KageKishi.md`, `scores/songvansak19.md`, `scores/keovimeanrathbosba.md`, and `scores/visal-rg.md`. Song’s ratings were restored after viewing KageKishi’s sheet, as noted in `scores/songvansak19.md`. The team scores below were agreed by rounded average after reviewing the marked gaps.
 
 ## Individual ratings and proposed team scores
 
@@ -49,4 +49,4 @@ Move 10 points from the heaviest criterion, deadline (25), to the lightest, team
 
 ## Conclusion
 
-Scrum-style iterative development has the highest provisional score because requirements are still evolving and repeated reviews and tests help expose registration risks. Its main weakness to manage is the four-person team’s limited capacity, so keep ceremonies focused and protect sprint goals. The process decision’s short requirements and modelling phase before timeboxed sprints is a useful hybrid that addresses the week-8 checkpoint better than pure Scrum alone. Treat this comparison as a draft until the team discusses the marked individual-score gaps and approves the weights and final scores.
+Scrum-style iterative development scores highest (**4.40**) because requirements are still evolving and repeated reviews and tests help expose registration risks. Its main weakness to manage is the four-person team’s limited capacity, so we keep ceremonies focused and protect sprint goals. As recorded in `PDR-001` (`lab04/process-decision.md`), adding a short requirements and modelling phase (Weeks 5–7) before timeboxed sprints (Weeks 9–12) forms a tailored hybrid that satisfies the Week 8 checkpoint better than pure Scrum alone.

@@ -1,9 +1,9 @@
 # PDR-001: Software Development Process Choice for Club Hub
 
 - **ID:** PDR-001
-- **Status:** Proposed *(update to `Accepted` after all team members add approval lines)*
-- **Date:** `2026-12-04`
-- **Deciders:** Keo Vimeanrathbosba (Product Owner), Sreu Visal (Software Architect / Lead Developer), Lor Hengleap (QA & Verification Lead), Song Vansak (Release & Evolution Lead-)
+- **Status:** Accepted
+- **Date:** `2026-12-08`
+- **Deciders:** Keo Vimeanrathbosba (Product Owner), Sreu Visal (Software Architect / Lead Developer), Lor Hengleap (QA & Verification Lead), Song Vansak (Release & Evolution Lead)
 
 ## Context
 
@@ -15,18 +15,18 @@
 
 ## Options Considered
 
-| Option | Process Model | Weighted Score | Pro | Con |
+| Option | Process Model | Weighted Score (Task 2) | Pro | Con |
 | :--- | :--- | :---: | :--- | :--- |
-| **Option A** | Scrum / Pure Agile | 7.6 / 10 | Fast adaptation to evolving requirements and regular sprint feedback loops. | Minimal upfront architectural/modelling structure can cause rework in C++/CMake codebases before Week 8. |
-| **Option B** | Tailored Hybrid (Phased Spec & Modelling + Timeboxed Sprints + Hardening) | 8.9 / 10 | Aligns upfront requirements and modelling with Week 8 checkpoint while preserving sprint adaptability and Week 13 hardening. | Requires discipline to transition cleanly between initial modelling, sprint execution, and hardening without scope creep. |
-| **Option C** | Plan-Driven / Waterfall | 6.2 / 10 | Clear upfront specification and predictable milestone artifacts early in the semester. | Rigid phases delay feedback and make late requirement or edge-case changes costly. |
-| **Option D** | No Defined Process (Ad-hoc) | 3.1 / 10 | Zero ceremony or planning overhead at the start of the week. | Leads to uncoordinated merges, missing tests, unclear ownership, and high risk of failing Week 8 and Week 14 milestones. |
+| **Option A** | Waterfall | 2.75 / 5.00 | Clear upfront specification and predictable milestone artifacts early in the semester. | Rigid phases delay feedback and make late requirement or edge-case changes costly. |
+| **Option B** | Incremental delivery | 4.05 / 5.00 | Delivers working CLI slices early and exposes schedule risk before week 14. | Lacks fixed short sprint retrospectives and feedback loops for evolving rules. |
+| **Option C** | Scrum-style iterative | 4.40 / 5.00 | Highest Task 2 score; fast adaptation to evolving rules, fits weekly TA reviews, and surfaces risks early. | Minimal upfront architectural/modelling structure can cause rework before Checkpoint 1 (Week 8). |
+| **Option D** | No defined process (Ad-hoc) | n/a | Zero ceremony or planning overhead at the start of the week. | Leads to uncoordinated merges, missing tests, unclear ownership, and high risk of failing Week 8 and Week 14 milestones. |
 
 ## Decision
 
-We adopt **Option B: Tailored Hybrid Process** combining structured requirements (Weeks 5–6) and domain/system modelling (Week 7) ahead of Checkpoint 1 (Week 8), followed by timeboxed sprint loops, a dedicated hardening week (Week 13), and final submission (Week 14).
+We adopt a **Tailored Hybrid based on the Task 2 winner (Option C: Scrum-style iterative, 4.40)**: structured requirements (Weeks 5–6) and domain/system modelling (Week 7) ahead of Checkpoint 1 (Week 8), followed by two timeboxed Scrum-style sprints (Weeks 9–12), a dedicated hardening week (Week 13), and final submission (Week 14).
 
-A pure agile approach (Option A) under-specifies upfront architecture needed for a shared C++/CMake codebase ahead of Checkpoint 1, whereas waterfall (Option C) is too inflexible when edge cases emerge during implementation. Option D is rejected because ad-hoc work creates integration bottlenecks and unverified deliverables near hard deadlines.
+This decision is consistent with Task 2 (`4.40` winner): we keep Scrum-style iterative sprints for implementation (`Weeks 9–12`), while adding focused upfront specification and UML modelling (`Weeks 5–7`) specifically to satisfy the fixed Checkpoint 1 gate (`Week 8`) and align C++/CMake interfaces across four members. Waterfall (Option A, `2.75`) is too inflexible for evolving edge cases, Incremental without sprint loops (Option B, `4.05`) provides weaker feedback cadence, and Option D is rejected due to integration and deadline risks.
 
 ### Tailoring Table
 
@@ -85,3 +85,10 @@ flowchart TD
    MORE -->|No| HARD
    HARD --> SUB
 ```
+
+## Approvals
+
+- Keo Vimeanrathbosba (Product Owner), 2026-12-08: approved
+- Song Vansak (Scrum Master / Release & Evolution Lead), 2026-12-08: approved
+- Lor Hengleap (QA & Verification Lead), 2026-12-08: approved
+- Sreu Visal (Software Architect / Lead Developer), 2026-12-08: approved
