@@ -1,61 +1,69 @@
-# Lab 05 Interview Script · ITC Club Hub · v0.1 · 2026-12-09
+# Lab 05 Interview Script · ITC Club Hub · v0.2 · 2026-12-10
 
-> Starter template only. Complete the interview before recording answers. Do not invent client statements or treat fallback assumptions as interview evidence.
+- **Team:** ITC Club Hub (ISE-4G)
+- **Client role(s):** Club leader, Organiser
+- **Goals:**
+  1. Understand how clubs currently announce events, manage sign-ups, and run check-in at the door.
+  2. Clarify the rules for event capacity, cancellations, and post-event attendance tracking.
+  3. Elicit measurable quality targets (check-in speed, devices, offline/crash behavior) and personal data rules for the SRS.
 
 ## Interview plan
 
 | Item | Plan |
 |---|---|
-| Client / stakeholder | TODO |
-| Interviewer | TODO |
-| Note-taker | TODO |
-| Timekeeper | TODO |
-| Date and time | TODO |
-| Location / call link | TODO |
-| Duration | TODO |
-| Consent to take notes | TODO |
+| Client / stakeholder | `TODO` (playing Club leader and Organiser) |
+| Interviewer (Product Owner) | `TODO` |
+| Note-taker | `TODO` |
+| Timekeeper | `TODO` |
+| Date and time | `TODO` |
+| Location / call link | `TODO` |
+| Duration | 20 min |
+| Consent to take notes | `TODO` |
 
-## Opening
+---
 
-TODO: Introduce the team and purpose; explain note-taking; ask permission to record notes; clarify that this is about understanding the current process and desired outcomes.
+## Opening (2 min)
 
-## Questions
+- Introduce the team and purpose: explain that we want to understand how club events work today and what problems need to be solved before building ITC Club Hub.
+- Ask permission to take notes and clarify that we are capturing the stakeholder's own words and real examples.
 
-Ask open questions, follow up with “Can you give an example?”, and record the answer in the interview notes using the stakeholder's own words.
+---
 
-### Goals and current process
+## Context — current process & what goes wrong today (5 min)
 
-1. What are you trying to achieve when your club announces and runs an event?
-2. Could you walk us through how an event is announced, sign-ups are collected, and attendance is recorded today?
-3. What parts of that process work well, and what parts cause the most difficulty?
+1. *(Club leader)* Walk us through the last event your club organised, from planning to the end of the session.
+2. *(Club leader / Organiser)* What went wrong or caused the most friction during that event (announcement, sign-ups, room capacity, or the door)?
+3. *(Organiser)* How do you currently handle check-in at the door and track who actually attended?
 
-### Stakeholders and roles
+---
 
-4. Who is involved before, during, and after an event, and what does each person need to do?
-5. Who should be allowed to create clubs, publish events, manage registrations, check attendance, and view reports?
+## Needs — functions, business rules, quality & privacy (8 min)
 
-### Registration and business rules
+4. *(Club leader)* Before an event is visible to students, what steps or approvals happen today, and how quickly do you need to publish?
+5. *(Club leader)* What should happen when an event reaches room capacity, or when a student tries to sign up twice?
+6. *(Club leader / Organiser)* When students cancel before an event, how does that affect your preparation, and when should cancellation close?
+7. *(Organiser)* What information do you need to see during check-in and after the event ends?
+8. *(Organiser — Quality: speed & load)* At your busiest event, how many students arrive at the door in a short burst, and how fast must each check-in take to avoid a queue?
+9. *(Organiser — Quality: devices & reliability)* What devices do organisers use at the door, and what must happen if hall Wi-Fi drops or the system crashes mid-check-in?
+10. *(Organiser — Quality: check-in duration)* How long would it take you to check in?
+11. *(Organiser — Quality: error recovery)* How fast could you recover from an error?
+12. *(Club leader / Organiser — Privacy & personal data)* Which student details do you genuinely need (ID, name, email, phone), who should be allowed to see attendee lists, and how long should attendance records be kept?
+13. *(Club leader — Scope)* What features do you *not* expect in the first release so we can stay focused on the essentials?
 
-6. How should a student find an event and register for it?
-7. What should happen when an event reaches capacity, a student registers twice, or a student cancels?
-8. Which deadlines or exceptional cases should change whether registration or cancellation is allowed?
+---
 
-### Data, privacy, and quality
+## Probing (3 min)
 
-9. What information must be collected to run the service, and what should never be collected?
-10. Who may see student, membership, registration, and attendance information, and for how long?
-11. What response time, availability, usability, or recovery expectations matter most? Can you give a measurable target?
+- Whenever the client uses a vague adjective (*"quick"*, *"many"*, *"soon"*, *"easy"*), ask for a concrete number: *"You said quick — how many seconds per student?"* or *"How many students arrive in 10 minutes?"*
+- If the client suggests a specific tool or solution (*"use Telegram"*), ask *"Why?"* to record the underlying need behind it.
 
-### Priorities and validation
+---
 
-12. If the first release could solve only three problems, which would you choose and why?
-13. What would convince you that the first release is successful?
-14. Is there anything important we have not asked, or any assumption you want us to verify?
+## Wrap-up (2 min)
 
-## Close
-
-TODO: Read back the main points, ask the stakeholder to correct misunderstandings, identify open questions, and agree how and when the team will confirm decisions.
+14. What important detail about running club events should we have asked about, but didn't?
+- Read back the top three needs for confirmation, identify open questions, and agree how to send follow-up questions (team channel or GitHub issue labelled `question`).
 
 ## Follow-up questions
 
-- TODO
+- `TODO`
