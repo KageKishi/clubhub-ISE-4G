@@ -1,1 +1,20 @@
 req_id,source,story_ids,design_element,test_name,status
+FR-01,N-01 UR-01,US-01,TBD (Lab-06),EventService_CreatesValidEventAndRejectsZeroCapacity,planned
+FR-02,N-02 UR-02,US-02,TBD (Lab-06),RegistrationService_RejectsPastEvent,planned
+FR-03,N-02 UR-03,US-02,TBD (Lab-06),RegistrationService_RejectsDuplicateRegistration,planned
+FR-04,N-02 UR-04,US-02,TBD (Lab-06),RegistrationService_AddsToWaitingListWhenFull,planned
+FR-05,N-03 UR-05,US-04,TBD (Lab-06),RegistrationService_CancelsBeforeDeadline,planned
+FR-06,N-03 UR-06,US-06,TBD (Lab-06),WaitingListService_PromotesFirstStudentOnCancel,planned
+FR-07,N-04 UR-07,US-03,TBD (Lab-06),CheckInService_RecordsTimestampForRegisteredStudent,planned
+FR-08,N-04 UR-08,US-03,TBD (Lab-06),CheckInService_RejectsDuplicateCheckIn,planned
+FR-09,N-05 UR-09,US-05,TBD (Lab-06),ReportService_ComputesAttendanceAndNoShows,planned
+NFR-01,Lab-02 S-01,,TBD (Lab-06),CliUsability_FirstTimeRegistrationUnder60s,gap
+NFR-02,Lab-02 S-02,,TBD (Lab-06),CliParser_OutputsSingleLineErrorAndNonZeroExit,gap
+NFR-03,Lab-02 S-03,US-03,TBD (Lab-06),CheckInService_CompletesUnder500msFor500Registrations,planned
+NFR-04,Lab-02 S-04,US-09,TBD (Lab-06),ReportService_GeneratesMonthlyReportUnder2s,planned
+NFR-05,Lab-02 S-05,,TBD (Lab-06),FileStorage_AtomicWritePreservesPreviousDataOnCrash,gap
+NFR-06,Lab-02 S-06,,TBD (Lab-06),AppStartup_RecoversUnder3sAfterCrash,gap
+PR-01,Lab-03 DI-01,US-07,TBD (Lab-06),PrivacyService_PurgesStudentIdOlderThan12Months,planned
+PR-02,Lab-03 DI-02,US-07 US-08,TBD (Lab-06),AccessControl_HidesPersonalFieldsFromPublicCommands,planned
+PR-03,Lab-03 DI-04,US-07,TBD (Lab-06),PrivacyService_RetainsAggregateCountsAfterPurge,planned
+PR-04,Lab-03 DI-01,,TBD (Lab-06),StudentSchema_RejectsUnnecessaryPiiFields,gap

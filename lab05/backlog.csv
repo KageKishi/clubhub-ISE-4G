@@ -1,1 +1,13 @@
 id,title,role,moscow,points,value,sprint,fr_ids,issue
+US-01,Create and publish a club event,Club leader,Must,5,5,1,FR-01,#1
+US-02,Register for an event,Student,Must,5,5,1,FR-02 FR-03 FR-04,#2
+US-03,Check in registered students at the door,Organiser,Must,3,5,1,FR-07 FR-08,#3
+US-04,Cancel an active registration before deadline,Student,Must,3,4,1,FR-05,#4
+US-05,Generate event attendance report,Club leader,Must,3,4,1,FR-09,#5
+US-06,Auto-promote from waiting list on cancellation,Student,Should,5,4,2,FR-06,
+US-07,Purge student PII older than 12 months,Administrator,Should,5,4,2,PR-01 PR-02 PR-03,
+US-08,Restrict attendee lists by role,Club leader,Should,3,4,2,PR-02,
+US-09,View monthly attendance summary across events,Club leader,Could,5,3,3,NFR-04,
+US-10,Filter published events by date or club,Student,Could,2,2,3,,
+US-11,Send automated Telegram or email reminders,Organiser,Won't,8,3,,,
+US-12,Process online paid ticketing,Club leader,Won't,8,2,,,
