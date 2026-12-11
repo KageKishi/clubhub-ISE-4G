@@ -11,14 +11,14 @@
 
 | Item | Plan |
 |---|---|
-| Client / stakeholder | `TODO` (playing Club leader and Organiser) |
-| Interviewer (Product Owner) | `TODO` |
-| Note-taker | `TODO` |
-| Timekeeper | `TODO` |
-| Date and time | `TODO` |
-| Location / call link | `TODO` |
+| Client / stakeholder | Teacher Assistant / (playing Club leader and Organiser) |
+| Interviewer (Product Owner) | Keo Vimeanrathbosba |
+| Note-taker | Sreu Visal |
+| Timekeeper | Song Vansak |
+| Date and time | Song Vansak |
+| Location / call link | Lor Hengleap |
 | Duration | 20 min |
-| Consent to take notes | `TODO` |
+| Consent to take notes | Keo Vimeanrathbosba |
 
 ---
 
@@ -45,8 +45,8 @@
 7. *(Organiser)* What information do you need to see during check-in and after the event ends?
 8. *(Organiser — Quality: speed & load)* At your busiest event, how many students arrive at the door in a short burst, and how fast must each check-in take to avoid a queue?
 9. *(Organiser — Quality: devices & reliability)* What devices do organisers use at the door, and what must happen if hall Wi-Fi drops or the system crashes mid-check-in?
-10. *(Organiser — Quality: check-in duration)* How long would it take you to check in?
-11. *(Organiser — Quality: error recovery)* How fast could you recover from an error?
+10. *(Organiser — Quality: check-in duration)* When a first-time student registers for an event, how long should it take them from opening the app to getting confirmed without needing help?
+11. *(Organiser — Quality: error recovery)*If the app crashes or loses power while saving a registration or check-in, how quickly do you need to be back up, and is losing any recent entries acceptable?
 12. *(Club leader / Organiser — Privacy & personal data)* Which student details do you genuinely need (ID, name, email, phone), who should be allowed to see attendee lists, and how long should attendance records be kept?
 13. *(Club leader — Scope)* What features do you *not* expect in the first release so we can stay focused on the essentials?
 
@@ -66,4 +66,10 @@
 
 ## Follow-up questions
 
-- `TODO`
+- ## Follow-up questions
+
+- **Channel agreed:** GitHub issue `#1` (labelled `question`) / Team Telegram channel
+- **FQ1 (Cancellation deadline):** If a club runs a small workshop with no food or badges, should the club leader be able to override the default 24-hour cancellation deadline?
+- **FQ2 (Waiting list promotion):** When a registered student cancels, should the next student on the waiting list be promoted automatically, or should the organiser approve it manually?
+- **FQ3 (Offline check-in sync):** If the hall Wi-Fi drops and two organisers check in students offline, how should duplicate check-ins be handled once the devices reconnect?
+- **FQ4 (Data retention):** At the end of the academic year, should attendance records be deleted completely or anonymised into monthly counts for the Student Affairs Office?
