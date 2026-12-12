@@ -5,7 +5,7 @@ Completed Requirement Engineering artifacts for **ITC Club Hub** (Team ISE-4G), 
 ## Files in this lab
 
 | File | Purpose |
-|---|---|
+| --- | --- |
 | `interview-script.md` | Script and open questions for the 20-minute client interview |
 | `interview-notes.md` | Timestamped record and summary of the stakeholder interview |
 | `raw-needs.csv` | Raw stakeholder needs extracted from interview evidence |
@@ -22,7 +22,7 @@ Completed Requirement Engineering artifacts for **ITC Club Hub** (Team ISE-4G), 
 ## Inputs reused
 
 | Input | Expected earlier-lab source | Version / commit used | Status / fallback |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | Problem statement and stakeholders | `lab01/problem-statement.md` | Fallback from Setup table | Confirmed with client during Lab 05 interview |
 | Quality attribute scenarios | `lab02/application-type.md` | Fallback from Setup table | Derived into measurable NFR-01 to NFR-06 in `srs.md` |
 | Data inventory and privacy decisions | `lab03/` inventory | Fallback from Setup table | Mapped to PR-01 to PR-04 in `srs.md` |
@@ -45,18 +45,34 @@ Completed Requirement Engineering artifacts for **ITC Club Hub** (Team ISE-4G), 
 
 ```mermaid
 quadrantChart
-    title Value vs Effort (Must & Should Stories)
+    title Value vs Effort for Must and Should Stories
     x-axis Low Effort --> High Effort
     y-axis Low Value --> High Value
-    quadrant-1 High Value / High Effort
-    quadrant-2 Quick Wins (Sprint 1 First)
-    quadrant-3 Low Priority
-    quadrant-4 Fill-ins
-    US-01: [0.63, 1.00]
-    US-02: [0.63, 1.00]
-    US-03: [0.38, 1.00]
-    US-04: [0.38, 0.80]
-    US-05: [0.38, 0.80]
-    US-06: [0.63, 0.80]
-    US-07: [0.63, 0.80]
-    US-08: [0.38, 0.80]
+    quadrant-1 Plan carefully
+    quadrant-2 Do first
+    quadrant-3 Fill in later
+    quadrant-4 Defer
+    US-01: [0.63, 0.95]
+    US-02: [0.63, 0.90]
+    US-03: [0.38, 0.98]
+    US-04: [0.38, 0.82]
+    US-05: [0.38, 0.78]
+    US-06: [0.63, 0.82]
+    US-07: [0.63, 0.78]
+    US-08: [0.38, 0.74]
+```
+
+## Traceability gaps
+
+- `NFR-01` (first-time registration ≤ 60 s using CLI `--help`): marked `gap` in `traceability.csv` for automated GoogleTest because it is verified by a timed live user demonstration (`lab05/demo-log.md`) rather than a unit test.
+- All `FR-01`–`FR-09`, `NFR-02`–`NFR-06`, and `PR-01`–`PR-04` rows have `design_element` set to `TBD (Lab-06)` until the UML/architecture models are created in Lab 06.
+- `US-01`–`US-12` in `backlog.csv` do not yet have detailed Gherkin cards in `user-stories.md` (which remains in v0.1 template form).
+
+## Change log
+
+| Date | Version | What changed | Who |
+| --- | --- | --- | --- |
+| 2026-12-09 | 0.1 | Initial SRS draft and Lab 05 templates | Song Vansak |
+| 2026-12-10 | 0.2 | Completed interview script and follow-up questions | Keo Vimeanrathbosba |
+| 2026-12-11 | 1.0 | Completed SRS, backlog, traceability matrix, Must issues, and README baseline | Keo Vimeanrathbosba |
+| 2026-12-12 | 1.0 | Finalised Task 5 backlog, traceability matrix, Must GitHub issues, and README | Song Vansak |
