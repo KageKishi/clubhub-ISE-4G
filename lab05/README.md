@@ -66,7 +66,8 @@ quadrantChart
 
 - `NFR-01` (first-time registration ≤ 60 s using CLI `--help`): marked `gap` in `traceability.csv` for automated GoogleTest because it is verified by a timed live user demonstration (`lab05/demo-log.md`) rather than a unit test.
 - All `FR-01`–`FR-09`, `NFR-02`–`NFR-06`, and `PR-01`–`PR-04` rows have `design_element` set to `TBD (Lab-06)` until the UML/architecture models are created in Lab 06.
-- `US-01`–`US-12` in `backlog.csv` do not yet have detailed Gherkin cards in `user-stories.md` (which remains in v0.1 template form).
+- Task 3 now provides 18 detailed stories (`US-01`–`US-18`) with two Gherkin scenarios each and INVEST checks for `US-08`, `US-11`, and `US-15`.
+- `UC-02 Register for an event` is complete with five main steps, past-event, duplicate, full-event, invalid-ID, and storage-failure alternatives, plus its Mermaid activity flow.
 
 ## Change log
 
@@ -76,3 +77,4 @@ quadrantChart
 | 2026-12-10 | 0.2 | Completed interview script and follow-up questions | Keo Vimeanrathbosba |
 | 2026-12-11 | 1.0 | Completed SRS, backlog, traceability matrix, Must issues, and README baseline | Keo Vimeanrathbosba |
 | 2026-12-12 | 1.0 | Finalised Task 5 backlog, traceability matrix, Must GitHub issues, and README | Song Vansak |
+| 2026-12-15 | 1.0 | Completed Task 3 with 18 INVEST stories, Gherkin scenarios, and the UC-02 textual use case | Team ISE-4G |
