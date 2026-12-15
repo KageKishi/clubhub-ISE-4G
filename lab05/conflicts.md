@@ -1,7 +1,7 @@
 
-# Conflicts - ITC Club Hub
+# Conflicts . ITC Club Hub . v0.1 . 2026-12-14  
 
-Version 0.1 - 2026-12-14 - Team ISE-4G
+Team ISE-4G
 
 Status: Proposed team decisions - pending client confirmation.
 

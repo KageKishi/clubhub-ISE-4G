@@ -1,7 +1,7 @@
 
-# Requirements (classified) - ITC Club Hub
+# Requirements (classified) . ITC Club Hub . v0.1 . 2026-12-14 
 
-Version 0.1 - 2026-12-14 - Team ISE-4G
+Team ISE-4G
 
 Sources:
 - Lab-05 assignment brief and starter package.
