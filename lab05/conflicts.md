@@ -117,11 +117,11 @@ The Product Owner presents the proposed decisions to the client. The actual clie
 
 ## Client decision record
 
-| Conflict | Proposed decision | Client response | Agreed by | Date |
-|---|---|---|---|---|
-| C1 - Phone number | Do not collect phone numbers; use existing ITC email when needed. | Pending | Pending | Pending |
-| C2 - Cancellation | Event-specific deadlines with a default of 24 hours. | Pending | Pending | Pending |
-| C3 - Event approval | Approve clubs once, then allow authorised Club leaders to publish events. | Pending | Pending | Pending |
+| Conflict            | Proposed decision                                                         | Client response | Agreed by | Date    |
+| ------------------- | ------------------------------------------------------------------------- | --------------- | --------- | ------- |
+| C1 - Phone number   | Do not collect phone numbers; use existing ITC email when needed.         | Pending         | Pending   | Pending |
+| C2 - Cancellation   | Event-specific deadlines with a default of 24 hours.                      | Pending         | Pending   | Pending |
+| C3 - Event approval | Approve clubs once, then allow authorised Club leaders to publish events. | Pending         | Pending   | Pending |
 
 ## Final notes
 

@@ -9,14 +9,14 @@
 
 ## 1. Prototype screen map
 
-| Route | Screen | Domain rules & baseline checks exercised |
-|---|---|---|
-| `#events` | Upcoming events list | Displays open (`e01`, `e03`), full (`e02`), and ended (`e04`) events; entry to `My registrations` |
-| `#event-e01` / `e03` / `e04` | Event detail & registration | Seat counter, past-event block (`e04`), duplicate-registration check, blank form (ID, name, email, optional phone) |
-| `#event-e02` | Full-event detail & waiting list | Capacity limit (`40/40`), waiting list queue count (`4` ahead), `Join waiting list` flow |
-| `#confirm-<id>` | Registration / waitlist confirmation | Status (`Registered` / `Waitlisted`), reference code, entered student details, navigation back |
-| `#my-registrations` | Active & cancelled registrations | Lists pre-seeded `e05` (>24 h) and `e06` (<24 h), states 24-hour cancellation rule, blocks <24 h cancel |
-| `#cancel-<id>` | Cancellation confirmation | Confirms cancelling frees 1 seat, updates status to `Cancelled` |
+| Route                        | Screen                               | Domain rules & baseline checks exercised                                                                           |
+| ---------------------------- | ------------------------------------ | ------------------------------------------------------------------------------------------------------------------ |
+| `#events`                    | Upcoming events list                 | Displays open (`e01`, `e03`), full (`e02`), and ended (`e04`) events; entry to `My registrations`                  |
+| `#event-e01` / `e03` / `e04` | Event detail & registration          | Seat counter, past-event block (`e04`), duplicate-registration check, blank form (ID, name, email, optional phone) |
+| `#event-e02`                 | Full-event detail & waiting list     | Capacity limit (`40/40`), waiting list queue count (`4` ahead), `Join waiting list` flow                           |
+| `#confirm-<id>`              | Registration / waitlist confirmation | Status (`Registered` / `Waitlisted`), reference code, entered student details, navigation back                     |
+| `#my-registrations`          | Active & cancelled registrations     | Lists pre-seeded `e05` (>24 h) and `e06` (<24 h), states 24-hour cancellation rule, blocks <24 h cancel            |
+| `#cancel-<id>`               | Cancellation confirmation            | Confirms cancelling frees 1 seat, updates status to `Cancelled`                                                    |
 
 ---
 
@@ -64,11 +64,11 @@ Read one task at a time. Do not point at buttons or mention screen names.
 - **Date:** `TODO`
 - **Observer:** `TODO`
 
-| Task | Completed (Y/N) | Time (s) | Hesitations & actions | Verbatim quotes |
-|---|---|---|---|---|
-| Task 1: Register | TODO | TODO | TODO | "TODO" |
-| Task 2: Full event | TODO | TODO | TODO | "TODO" |
-| Task 3: Cancel | TODO | TODO | TODO | "TODO" |
+| Task               | Completed (Y/N) | Time (s) | Hesitations & actions | Verbatim quotes |
+| ------------------ | --------------- | -------- | --------------------- | --------------- |
+| Task 1: Register   | TODO            | TODO     | TODO                  | "TODO"          |
+| Task 2: Full event | TODO            | TODO     | TODO                  | "TODO"          |
+| Task 3: Cancel     | TODO            | TODO     | TODO                  | "TODO"          |
 
 **Post-test debrief (U1):**
 - What felt missing or unclear? `TODO`
@@ -80,11 +80,11 @@ Read one task at a time. Do not point at buttons or mention screen names.
 - **Date:** `TODO`
 - **Observer:** `TODO`
 
-| Task | Completed (Y/N) | Time (s) | Hesitations & actions | Verbatim quotes |
-|---|---|---|---|---|
-| Task 1: Register | TODO | TODO | TODO | "TODO" |
-| Task 2: Full event | TODO | TODO | TODO | "TODO" |
-| Task 3: Cancel | TODO | TODO | TODO | "TODO" |
+| Task               | Completed (Y/N) | Time (s) | Hesitations & actions | Verbatim quotes |
+| ------------------ | --------------- | -------- | --------------------- | --------------- |
+| Task 1: Register   | TODO            | TODO     | TODO                  | "TODO"          |
+| Task 2: Full event | TODO            | TODO     | TODO                  | "TODO"          |
+| Task 3: Cancel     | TODO            | TODO     | TODO                  | "TODO"          |
 
 **Post-test debrief (U2):**
 - What felt missing or unclear? `TODO`
@@ -96,11 +96,11 @@ Read one task at a time. Do not point at buttons or mention screen names.
 
 > Separate **requirement changes** (missing rules or information → create `lab05/change-requests/CR-00n.md`) from **design/layout notes** (UI placement or wording tweaks → record in Section 6 for Lab-06). At least one finding must change a requirement.
 
-| # | Finding | User | Severity | Affects | Action |
-|---|---|---|---|---|---|
-| F1 | TODO (e.g., missing rule or upfront info observed) | TODO | Major / Minor | `FR-xx`, `US-xx` | `CR-001`: TODO |
-| F2 | TODO | TODO | Major / Minor | `US-xx` | TODO (`CR-002` or Design note for Lab-06) |
-| F3 | TODO | TODO | Major / Minor | `US-xx` | No requirement change; design note for Lab-06 |
+| #   | Finding                                            | User | Severity      | Affects          | Action                                        |
+| --- | -------------------------------------------------- | ---- | ------------- | ---------------- | --------------------------------------------- |
+| F1  | TODO (e.g., missing rule or upfront info observed) | TODO | Major / Minor | `FR-xx`, `US-xx` | `CR-001`: TODO                                |
+| F2  | TODO                                               | TODO | Major / Minor | `US-xx`          | TODO (`CR-002` or Design note for Lab-06)     |
+| F3  | TODO                                               | TODO | Major / Minor | `US-xx`          | No requirement change; design note for Lab-06 |
 
 ---
 

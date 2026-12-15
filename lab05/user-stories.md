@@ -377,49 +377,49 @@ Scenario: Purge attendance older than 12 months
 
 ## Story register
 
-| ID | Role | Short title | Source IDs | Scenario count | Priority | Status |
-|---|---|---|---|---:|---|---|
-| US-01 | Club leader | Register a club | UR-03, FR-02 | 2 | TBD | Draft |
-| US-02 | Administrator | Approve or reject a club | UR-03, FR-02 | 2 | TBD | Draft |
-| US-03 | Club leader | Create and publish an event | FR-01, FR-02 | 2 | TBD | Draft |
-| US-04 | Club leader | Edit event details | FR-10 | 2 | TBD | Draft |
-| US-05 | Student | Browse published events | FR-03 | 2 | TBD | Draft |
-| US-06 | Student | Filter events | FR-03 | 2 | TBD | Draft |
-| US-07 | Student | View club membership | UR-03 | 2 | TBD | Draft |
-| US-08 | Student | Register for an available event | FR-04, FR-05, FR-06 | 2 | TBD | Draft |
-| US-09 | Student | Prevent duplicate registration | FR-05 | 2 | TBD | Draft |
-| US-10 | Student | Reject past-event registration | FR-02 | 2 | TBD | Draft |
-| US-11 | Student | Cancel before the deadline | FR-08 | 2 | TBD | Draft |
-| US-12 | Student | Promote waiting-list student | FR-06, FR-09 | 2 | TBD | Draft |
-| US-13 | Student | Join the waiting list | FR-07 | 2 | TBD | Draft |
-| US-14 | Student | Receive a reminder | N-17, UR-05 | 2 | TBD | Draft |
-| US-15 | Organiser | Check in a student | FR-12 | 2 | TBD | Draft |
-| US-16 | Organiser | Reject duplicate check-in | FR-13 | 2 | TBD | Draft |
-| US-17 | Organiser | View event attendance | FR-11, FR-14 | 2 | TBD | Draft |
-| US-18 | Administrator | Generate report and purge data | FR-15, FR-16 | 2 | TBD | Draft |
+| ID    | Role          | Short title                     | Source IDs          | Scenario count | Priority | Status |
+| ----- | ------------- | ------------------------------- | ------------------- | -------------: | -------- | ------ |
+| US-01 | Club leader   | Register a club                 | UR-03, FR-02        |              2 | TBD      | Draft  |
+| US-02 | Administrator | Approve or reject a club        | UR-03, FR-02        |              2 | TBD      | Draft  |
+| US-03 | Club leader   | Create and publish an event     | FR-01, FR-02        |              2 | TBD      | Draft  |
+| US-04 | Club leader   | Edit event details              | FR-10               |              2 | TBD      | Draft  |
+| US-05 | Student       | Browse published events         | FR-03               |              2 | TBD      | Draft  |
+| US-06 | Student       | Filter events                   | FR-03               |              2 | TBD      | Draft  |
+| US-07 | Student       | View club membership            | UR-03               |              2 | TBD      | Draft  |
+| US-08 | Student       | Register for an available event | FR-04, FR-05, FR-06 |              2 | TBD      | Draft  |
+| US-09 | Student       | Prevent duplicate registration  | FR-05               |              2 | TBD      | Draft  |
+| US-10 | Student       | Reject past-event registration  | FR-02               |              2 | TBD      | Draft  |
+| US-11 | Student       | Cancel before the deadline      | FR-08               |              2 | TBD      | Draft  |
+| US-12 | Student       | Promote waiting-list student    | FR-06, FR-09        |              2 | TBD      | Draft  |
+| US-13 | Student       | Join the waiting list           | FR-07               |              2 | TBD      | Draft  |
+| US-14 | Student       | Receive a reminder              | N-17, UR-05         |              2 | TBD      | Draft  |
+| US-15 | Organiser     | Check in a student              | FR-12               |              2 | TBD      | Draft  |
+| US-16 | Organiser     | Reject duplicate check-in       | FR-13               |              2 | TBD      | Draft  |
+| US-17 | Organiser     | View event attendance           | FR-11, FR-14        |              2 | TBD      | Draft  |
+| US-18 | Administrator | Generate report and purge data  | FR-15, FR-16        |              2 | TBD      | Draft  |
 
 ## INVEST check
 
-| INVEST | US-08 · Register for an available event | US-11 · Cancel before the deadline | US-15 · Check in a registered student |
-|---|---|---|---|
-| Independent | It can be demonstrated with event and student test data without wait-list promotion or reporting. | It needs an existing active registration, but otherwise has no dependency on check-in or reporting implementation. | It can be demonstrated with a registered test student without implementing report generation. |
-| Negotiable | The CLI wording and confirmation command are negotiable; capacity and registration rules are fixed. | The event-specific deadline setting can be configured as agreed, while the 24-hour default and reject-at-deadline rule are fixed. | Student ID lookup is fixed, while the exact terminal interaction is negotiable. |
-| Valuable | It gives a student a confirmed seat and prevents clubs from exceeding room capacity. | It lets students change plans while giving organisers the advance notice required for planning. | It replaces manual attendance records and provides an authoritative checked-in count. |
-| Estimable | The team estimates 5 points after agreeing on typed student IDs and local JSON storage. | The team estimates 3 points after agreeing on 24-hour and event-specific deadline calculations. | The team estimates 3 points after agreeing on student ID lookup and timestamp storage. |
-| Small | It fits in one sprint and excludes waiting-list promotion and attendance reporting. | It handles one cancellation operation and delegates wait-list promotion to US-12. | It contains one lookup, status update, and timestamp save; reporting is US-17. |
-| Testable | It has observable scenarios for success and full capacity with remaining capacity as the result. | It has boundary scenarios for before, exactly at, and after the deadline. | It has observable results for successful check-in and not-registered rejection. |
+| INVEST      | US-08 · Register for an available event                                                             | US-11 · Cancel before the deadline                                                                                                | US-15 · Check in a registered student                                                         |
+| ----------- | --------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| Independent | It can be demonstrated with event and student test data without wait-list promotion or reporting.   | It needs an existing active registration, but otherwise has no dependency on check-in or reporting implementation.                | It can be demonstrated with a registered test student without implementing report generation. |
+| Negotiable  | The CLI wording and confirmation command are negotiable; capacity and registration rules are fixed. | The event-specific deadline setting can be configured as agreed, while the 24-hour default and reject-at-deadline rule are fixed. | Student ID lookup is fixed, while the exact terminal interaction is negotiable.               |
+| Valuable    | It gives a student a confirmed seat and prevents clubs from exceeding room capacity.                | It lets students change plans while giving organisers the advance notice required for planning.                                   | It replaces manual attendance records and provides an authoritative checked-in count.         |
+| Estimable   | The team estimates 5 points after agreeing on typed student IDs and local JSON storage.             | The team estimates 3 points after agreeing on 24-hour and event-specific deadline calculations.                                   | The team estimates 3 points after agreeing on student ID lookup and timestamp storage.        |
+| Small       | It fits in one sprint and excludes waiting-list promotion and attendance reporting.                 | It handles one cancellation operation and delegates wait-list promotion to US-12.                                                 | It contains one lookup, status update, and timestamp save; reporting is US-17.                |
+| Testable    | It has observable scenarios for success and full capacity with remaining capacity as the result.    | It has boundary scenarios for before, exactly at, and after the deadline.                                                         | It has observable results for successful check-in and not-registered rejection.               |
 
 ## Coverage check
 
-| Role / rule | Covered by story IDs | Gap / action |
-|---|---|---|
-| Student | US-05 to US-14 | None |
-| Club leader | US-01, US-03, US-04, US-17 | None |
-| Organiser | US-15, US-16, US-17 | None |
-| Administrator | US-02, US-18 | None |
-| Capacity cannot be exceeded | US-08, US-13 | None |
-| Duplicate registration | US-09 | None |
-| Cancellation deadline, before and at boundary | US-11 | Both sides and exact boundary are specified |
-| Past-event registration | US-10 | Exact start-time boundary is specified |
-| Approved-club publishing | US-02, US-03 | None |
-| Waiting list FIFO | US-12, US-13 | None |
+| Role / rule                                   | Covered by story IDs       | Gap / action                                |
+| --------------------------------------------- | -------------------------- | ------------------------------------------- |
+| Student                                       | US-05 to US-14             | None                                        |
+| Club leader                                   | US-01, US-03, US-04, US-17 | None                                        |
+| Organiser                                     | US-15, US-16, US-17        | None                                        |
+| Administrator                                 | US-02, US-18               | None                                        |
+| Capacity cannot be exceeded                   | US-08, US-13               | None                                        |
+| Duplicate registration                        | US-09                      | None                                        |
+| Cancellation deadline, before and at boundary | US-11                      | Both sides and exact boundary are specified |
+| Past-event registration                       | US-10                      | Exact start-time boundary is specified      |
+| Approved-club publishing                      | US-02, US-03               | None                                        |
+| Waiting list FIFO                             | US-12, US-13               | None                                        |

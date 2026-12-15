@@ -4,29 +4,29 @@ Completed Requirement Engineering artifacts for **ITC Club Hub** (Team ISE-4G), 
 
 ## Files in this lab
 
-| File | Purpose |
-| --- | --- |
-| `interview-script.md` | Script and open questions for the 20-minute client interview |
-| `interview-notes.md` | Timestamped record and summary of the stakeholder interview |
-| `raw-needs.csv` | Raw stakeholder needs extracted from interview evidence |
-| `requirements.md` | Structured UR, FR, NFR, and rejected/deferred needs |
-| `conflicts.md` | Conflicting stakeholder positions and documented resolutions |
-| `user-stories.md` | INVEST user stories, acceptance criteria, and scenarios |
-| `use-case-register.md` | Use-case index and detailed specification for UC-02 |
-| `srs.md` | ISO/IEC/IEEE 29148-adapted Software Requirements Specification (v1.0 baseline) |
-| `srs-review.md` | Peer-review findings on the partner team's SRS and resolutions |
-| `backlog.csv` | Estimated and MoSCoW-prioritised story backlog with GitHub issue links |
-| `traceability.csv` | Requirement-to-source, story, design, and planned GoogleTest links |
-| `README.md` | Lab 05 overview, inputs reused, backlog metrics, quadrant chart, and change log |
+| File                   | Purpose                                                                         |
+| ---------------------- | ------------------------------------------------------------------------------- |
+| `interview-script.md`  | Script and open questions for the 20-minute client interview                    |
+| `interview-notes.md`   | Timestamped record and summary of the stakeholder interview                     |
+| `raw-needs.csv`        | Raw stakeholder needs extracted from interview evidence                         |
+| `requirements.md`      | Structured UR, FR, NFR, and rejected/deferred needs                             |
+| `conflicts.md`         | Conflicting stakeholder positions and documented resolutions                    |
+| `user-stories.md`      | INVEST user stories, acceptance criteria, and scenarios                         |
+| `use-case-register.md` | Use-case index and detailed specification for UC-02                             |
+| `srs.md`               | ISO/IEC/IEEE 29148-adapted Software Requirements Specification (v1.0 baseline)  |
+| `srs-review.md`        | Peer-review findings on the partner team's SRS and resolutions                  |
+| `backlog.csv`          | Estimated and MoSCoW-prioritised story backlog with GitHub issue links          |
+| `traceability.csv`     | Requirement-to-source, story, design, and planned GoogleTest links              |
+| `README.md`            | Lab 05 overview, inputs reused, backlog metrics, quadrant chart, and change log |
 
 ## Inputs reused
 
-| Input | Expected earlier-lab source | Version / commit used | Status / fallback |
-| --- | --- | --- | --- |
-| Problem statement and stakeholders | `lab01/problem-statement.md` | Fallback from Setup table | Confirmed with client during Lab 05 interview |
-| Quality attribute scenarios | `lab02/application-type.md` | Fallback from Setup table | Derived into measurable NFR-01 to NFR-06 in `srs.md` |
-| Data inventory and privacy decisions | `lab03/` inventory | Fallback from Setup table | Mapped to PR-01 to PR-04 in `srs.md` |
-| Process / semester plan | `lab04/iteration-plan.md` | Fallback from Setup table | Aligned with Sprint 1 (weeks 9–10) and Sprint 2 (weeks 11–12) |
+| Input                                | Expected earlier-lab source  | Version / commit used     | Status / fallback                                             |
+| ------------------------------------ | ---------------------------- | ------------------------- | ------------------------------------------------------------- |
+| Problem statement and stakeholders   | `lab01/problem-statement.md` | Fallback from Setup table | Confirmed with client during Lab 05 interview                 |
+| Quality attribute scenarios          | `lab02/application-type.md`  | Fallback from Setup table | Derived into measurable NFR-01 to NFR-06 in `srs.md`          |
+| Data inventory and privacy decisions | `lab03/` inventory           | Fallback from Setup table | Mapped to PR-01 to PR-04 in `srs.md`                          |
+| Process / semester plan              | `lab04/iteration-plan.md`    | Fallback from Setup table | Aligned with Sprint 1 (weeks 9–10) and Sprint 2 (weeks 11–12) |
 
 ### Fallback facts verified
 
@@ -71,10 +71,10 @@ quadrantChart
 
 ## Change log
 
-| Date | Version | What changed | Who |
-| --- | --- | --- | --- |
-| 2026-12-09 | 0.1 | Initial SRS draft and Lab 05 templates | Song Vansak |
-| 2026-12-10 | 0.2 | Completed interview script and follow-up questions | Keo Vimeanrathbosba |
-| 2026-12-11 | 1.0 | Completed SRS, backlog, traceability matrix, Must issues, and README baseline | Keo Vimeanrathbosba |
-| 2026-12-12 | 1.0 | Finalised Task 5 backlog, traceability matrix, Must GitHub issues, and README | Song Vansak |
-| 2026-12-15 | 1.0 | Completed Task 3 with 18 INVEST stories, Gherkin scenarios, and the UC-02 textual use case | Team ISE-4G |
+| Date       | Version | What changed                                                                               | Who                 |
+| ---------- | ------- | ------------------------------------------------------------------------------------------ | ------------------- |
+| 2026-12-09 | 0.1     | Initial SRS draft and Lab 05 templates                                                     | Song Vansak         |
+| 2026-12-10 | 0.2     | Completed interview script and follow-up questions                                         | Keo Vimeanrathbosba |
+| 2026-12-11 | 1.0     | Completed SRS, backlog, traceability matrix, Must issues, and README baseline              | Keo Vimeanrathbosba |
+| 2026-12-12 | 1.0     | Finalised Task 5 backlog, traceability matrix, Must GitHub issues, and README              | Song Vansak         |
+| 2026-12-15 | 1.0     | Completed Task 3 with 18 INVEST stories, Gherkin scenarios, and the UC-02 textual use case | Team ISE-4G         |

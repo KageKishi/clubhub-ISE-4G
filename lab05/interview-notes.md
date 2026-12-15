@@ -4,14 +4,14 @@
 
 ## Session details
 
-| Item | Notes |
-|---|---|
-| Stakeholder and role | TODO |
-| Interviewer | TODO |
-| Note-taker | TODO |
-| Date and time | TODO |
-| Duration / location | TODO |
-| Consent to take notes | TODO |
+| Item                  | Notes |
+| --------------------- | ----- |
+| Stakeholder and role  | TODO  |
+| Interviewer           | TODO  |
+| Note-taker            | TODO  |
+| Date and time         | TODO  |
+| Duration / location   | TODO  |
+| Consent to take notes | TODO  |
 
 ## Notes by topic
 
@@ -43,8 +43,8 @@
 ## Open questions and follow-up
 
 | Question | Owner | Due date | Answer / status |
-|---|---|---|---|
-| TODO | TODO | TODO | Open |
+| -------- | ----- | -------- | --------------- |
+| TODO     | TODO  | TODO     | Open            |
 
 ## Stakeholder read-back
 

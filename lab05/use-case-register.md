@@ -4,12 +4,12 @@ Team ISE-4G
 
 ## Use-case register
 
-| ID | Use case | Primary actor | Related FR / story IDs | Status |
-|---|---|---|---|---|
-| UC-01 | Register or approve a club | Club leader / Administrator | UR-03, FR-02 / US-01, US-02 | Proposed |
-| UC-02 | Register for an event | Student | FR-02, FR-04, FR-05, FR-06, FR-07 / US-08 to US-10, US-13 | Complete |
-| UC-03 | Check in at an event | Organiser | FR-12, FR-13 / US-15, US-16 | Proposed |
-| UC-04 | Generate attendance report | Club leader / Administrator | FR-14, FR-15 / US-17, US-18 | Proposed |
+| ID    | Use case                   | Primary actor               | Related FR / story IDs                                    | Status   |
+| ----- | -------------------------- | --------------------------- | --------------------------------------------------------- | -------- |
+| UC-01 | Register or approve a club | Club leader / Administrator | UR-03, FR-02 / US-01, US-02                               | Proposed |
+| UC-02 | Register for an event      | Student                     | FR-02, FR-04, FR-05, FR-06, FR-07 / US-08 to US-10, US-13 | Complete |
+| UC-03 | Check in at an event       | Organiser                   | FR-12, FR-13 / US-15, US-16                               | Proposed |
+| UC-04 | Generate attendance report | Club leader / Administrator | FR-14, FR-15 / US-17, US-18                               | Proposed |
 
 ## UC-02 · Register for an event
 

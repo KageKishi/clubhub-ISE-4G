@@ -9,16 +9,16 @@
 
 ## Interview plan
 
-| Item | Plan |
-|---|---|
-| Client / stakeholder | Teacher Assistant / (playing Club leader and Organiser) |
-| Interviewer (Product Owner) | Keo Vimeanrathbosba |
-| Note-taker | Sreu Visal |
-| Timekeeper | Song Vansak |
-| Date and time | Song Vansak |
-| Location / call link | Lor Hengleap |
-| Duration | 20 min |
-| Consent to take notes | Keo Vimeanrathbosba |
+| Item                        | Plan                                                    |
+| --------------------------- | ------------------------------------------------------- |
+| Client / stakeholder        | Teacher Assistant / (playing Club leader and Organiser) |
+| Interviewer (Product Owner) | Keo Vimeanrathbosba                                     |
+| Note-taker                  | Sreu Visal                                              |
+| Timekeeper                  | Song Vansak                                             |
+| Date and time               | Song Vansak                                             |
+| Location / call link        | Lor Hengleap                                            |
+| Duration                    | 20 min                                                  |
+| Consent to take notes       | Keo Vimeanrathbosba                                     |
 
 ---
 
