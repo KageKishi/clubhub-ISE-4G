@@ -44,11 +44,18 @@
 6. *(Club leader / Organiser)* When students cancel before an event, how does that affect your preparation, and when should cancellation close?
 7. *(Organiser)* What information do you need to see during check-in and after the event ends?
 8. *(Organiser — Quality: speed & load)* At your busiest event, how many students arrive at the door in a short burst, and how fast must each check-in take to avoid a queue?
+Ans: very faast wehn many stufedent at the door, so that no neeed to add more counter around 1 second.
 9. *(Organiser — Quality: devices & reliability)* What devices do organisers use at the door, and what must happen if hall Wi-Fi drops or the system crashes mid-check-in?
+Ans: the back when no internet, if stilll not work, check the local local.
 10. *(Organiser — Quality: check-in duration)* When a first-time student registers for an event, how long should it take them from opening the app to getting confirmed without needing help?
+Ans: go through the event website should like around 1 min.
 11. *(Organiser — Quality: error recovery)*If the app crashes or loses power while saving a registration or check-in, how quickly do you need to be back up, and is losing any recent entries acceptable?
+Ans: should be possible in around 5 mins at most only and the datat should not be lost.
 12. *(Club leader / Organiser — Privacy & personal data)* Which student details do you genuinely need (ID, name, email, phone), who should be allowed to see attendee lists, and how long should attendance records be kept?
+Ans: guess, we need ID, name, and email. the peroid to store the data at least a year.
 13. *(Club leader — Scope)* What features do you *not* expect in the first release so we can stay focused on the essentials?
+
+
 
 ---
 
@@ -63,6 +70,7 @@
 
 14. What important detail about running club events should we have asked about, but didn't?
 - Read back the top three needs for confirmation, identify open questions, and agree how to send follow-up questions (team channel or GitHub issue labelled `question`).
+Prallel system? so how the system can handle the club event. can add multiple event at the same time.
 
 ## Follow-up questions
 
