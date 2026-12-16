@@ -1,142 +1,189 @@
-# Software Requirements Specification · ITC Club Hub · v0.1 · 2026-12-09
+# ITC Club Hub · Software Requirements Specification
+Structure adapted from ISO/IEC/IEEE 29148:2018
 
-- **Status:** Draft; not approved
-- **Authors:** Product Owner (Keo Vimeanrathbosba) & Development Team (ISE-4G) (Song Vansak, Sreu Visal, Lor Hengleap)
-- **Reviewers:** Partner Review Team, Teaching Assistant
-- **Source baseline:** `lab05/requirements.md` v0.1
+- **Status:** Baseline v1.0
+- **Authors:** Product Owner (Keo Vimeanrathbosba) & Development Team (ISE-4G: Song Vansak, Sreu Visal, Lor Hengleap)
+- **Reviewers:** Team longblackcoffee, Teaching Assistant
 
-| Version | Date       | Author        | Change                                   |
-| ------- | ---------- | ------------- | ---------------------------------------- |
-| 0.1     | 2026-12-09 | Product Owner | First draft from `lab05/requirements.md` |
+| Version | Date | Author | Change |
+|---|---|---|---|
+| 0.1 | 2026-12-09 | Product Owner | First draft from `lab05/requirements.md` |
+| 1.0 | 2026-12-16 | Product Owner | Baseline after peer review (addressed F-01 to F-19) |
 
-## 1. Introduction
+## 1 Introduction
 
 ### 1.1 Purpose
+This Software Requirements Specification (SRS) defines the functional, non-functional, privacy, and interface requirements for **ITC Club Hub** in Release 1.0. It is written for the development team (to build and test the C++20 CLI), the Product Owner (to accept work), the teaching assistant acting as client (to confirm scope and rules), and Team longblackcoffee (to verify peer-review fixes).
 
-This Software Requirements Specification (SRS) defines the functional, non-functional, privacy, and interface requirements for **ITC Club Hub**. It is intended for the development team (to guide C++20 implementation), the teaching assistant acting as stakeholder (to validate scope and business rules), and the partner review team (to audit requirement quality against ISO/IEC/IEEE 29148:2018 before baseline v1.0).
-
-### 1.2 Product scope
+### 1.2 Scope
 
 **In scope (Release 1.0):**
-- Creating, publishing, updating, and listing ITC student club events with room capacity and cancellation deadlines.
-- Student event registration, duplicate-registration prevention, first-in-first-out (FIFO) waiting list management, and registration cancellation.
-- Door check-in recording with timestamps and duplicate check-in prevention.
-- Post-event and monthly attendance reporting (capacity, registrations, check-ins, no-shows).
-- Local file-based persistence in UTF-8 JSON or CSV format.
-- Personal data minimisation, role-based access control for attendee lists, and retention/purge operations.
+- Club registration and administrator approval (`Pending`, `Approved`, `Rejected`).
+- Creating, publishing, updating, and listing ITC student club events with room capacity and a 24-hour cancellation deadline.
+- Student event registration, duplicate-registration prevention, past-event rejection, and registration cancellation.
+- First-in-first-out (FIFO) waiting list management (`Should` priority).
+- Door check-in recording with timestamps and duplicate/invalid check-in rejection.
+- Event and monthly attendance reporting (capacity, registrations, check-ins, no-shows).
+- Local file-based persistence in UTF-8 JSON format.
+- Personal data minimisation, CLI role-based access control, and 12-month anonymisation via `data purge`.
 
 **Out of scope (Release 1.0):**
 - Web or mobile graphical user interfaces (CLI only).
 - Online payment processing or paid event ticketing.
-- External messaging integrations (e.g., Telegram bots, automated email/SMS notifications).
+- External messaging integrations (Telegram bots, automated email/SMS notifications).
 - University SSO/LDAP authentication.
 - Multi-device real-time cloud synchronisation over a network.
 
-### 1.3 Definitions and references
+### 1.3 Product overview
+ITC Club Hub replaces ad-hoc spreadsheets and chat sign-ups with a standalone, local C++20 command-line application.
 
-| Term / reference        | Definition / version                                                                                                  |
-| ----------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| Club                    | A registered student organisation at the Institute of Technology of Cambodia (ITC) that hosts campus events.          |
-| Club leader             | A student representative authorised to create, edit, publish, and cancel events for their club.                       |
-| Organiser               | A club member responsible for managing door check-in and exporting attendance records during an event.                |
-| Student                 | An enrolled ITC learner identified by a unique student ID who can register for, cancel, and attend events.            |
-| Event                   | A scheduled club activity with a unique ID, title, date, start time, venue, room capacity, and cancellation deadline. |
-| Registration            | A recorded seat reservation linking one Student to one Event prior to the event start time.                           |
-| Waiting list            | A FIFO queue of Students who requested a seat after an Event reached its room capacity.                               |
-| Check-in                | The act of marking a registered Student as physically present at the Event door with a recorded timestamp.            |
-| Cancellation deadline   | The cutoff timestamp before an Event starts after which a Student cannot cancel a Registration.                       |
-| `lab01/`                | ITC Club Hub project brief and initial problem statement.                                                             |
-| `lab02/`                | Quality attribute scenarios (usability, performance, reliability).                                                    |
-| `lab03/`                | Personal data inventory and privacy requirements.                                                                     |
-| `lab04/`                | Domain model and architecture notes.                                                                                  |
-| `lab05/requirements.md` | Elicited stakeholder needs and user requirements (v0.1).                                                              |
-| ISO/IEC/IEEE 29148:2018 | Systems and software engineering — Life cycle processes — Requirements engineering.                                   |
+**User classes:**
+- **Student:** Lists published events, registers or joins the waiting list (`Should`), and cancels own registration before the deadline. Cannot view other students' personal data.
+- **Club leader:** Registers a club, creates/edits/publishes/cancels events for their approved club, views attendee lists, and generates attendance reports.
+- **Organiser:** Runs door check-in during events, verifies registered students, and exports event attendance reports.
+- **Administrator:** Approves or rejects clubs, generates monthly activity reports across clubs, and runs `data purge`.
 
-## 2. Overall description
+**Limitations:** Command-line interface only; single-process local JSON file writes; host system clock assumed accurate for deadline and check-in timestamps.
 
-### 2.1 Product context
+### 1.4 Definitions
 
-ITC Club Hub replaces ad-hoc spreadsheets and chat sign-ups with a standalone, local command-line application. It manages the full lifecycle of campus club events—from creation and student registration to door check-in and attendance reporting—while storing all records locally in structured files and enforcing data-privacy retention rules.
+| Term | Definition |
+|---|---|
+| Club | A student organisation at ITC with a unique name, description, leader ID, and `ClubStatus` (`Pending`, `Approved`, `Rejected`). |
+| Club leader | A student representative authorised to register a club and manage events for their approved club. |
+| Organiser | A club member authorised to run door check-in and view attendance for their club's events. |
+| Administrator | Student Affairs Office staff authorised to approve/reject clubs, view monthly reports, and run `data purge`. |
+| Student | An enrolled ITC learner identified by a unique student ID. |
+| Event | A scheduled club activity with a unique ID, title, start timestamp, venue, capacity (`> 0`), and cancellation deadline (default `start - 24 h`). |
+| Registration | A seat link between one Student and one Event with `RegistrationStatus` (`Registered`, `Cancelled`, `CheckedIn`, `Waitlisted`). |
+| Active registration | A Registration with status `Registered` or `CheckedIn`. |
+| Waiting list | A FIFO queue of Students (`Waitlisted`) requesting a seat when an Event is at full capacity. |
+| Check-in | Marking a `Registered` Student as `CheckedIn` at the door with a recorded timestamp. |
+| Cancellation deadline | Cutoff timestamp (`start - 24 h`) at or after which a Student cannot cancel a Registration. |
+| No-show | Total `Registered` (not `CheckedIn`) count at the end of an Event (excludes `Cancelled` and `Waitlisted`). |
+| PII | Personally identifiable information: student ID, full name, and ITC email address. |
+| FIFO | First-In, First-Out queue ordering. |
+| Release 1.0 | The C++20 CLI core and local JSON storage delivered in Sprints 1–2. |
 
-### 2.2 User classes and characteristics
+## 2 References
+- ISO/IEC/IEEE 29148:2018, *Systems and software engineering — Life cycle processes — Requirements engineering*.
+- ISO/IEC 25010:2023, *Systems and software quality models*.
+- `lab01/` — Project brief and problem statement (Setup fallback).
+- `lab02/` — Quality attribute scenarios `S-01` to `S-06` (Setup fallback).
+- `lab03/` — Personal data inventory and privacy rules `DI-01` to `DI-04` (Setup fallback).
+- `lab04/` — Domain model and semester iteration plan (Setup fallback).
+- `lab05/raw-needs.csv`, `lab05/interview-script.md` — Elicitation evidence.
 
-| User class    | Goals and permissions                                                                                                                                                                            | Source                                  |
-| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------- |
-| Student       | Lists published events, registers for open events or joins the waiting list, cancels own registration before the deadline, and checks in at the door. Cannot view other students' personal data. | `lab01/` Brief, `lab05/requirements.md` |
-| Club leader   | Creates, edits, publishes, and cancels club events; sets room capacity and cancellation deadlines; views attendee lists and attendance reports for their club.                                   | `lab01/` Brief, `lab05/requirements.md` |
-| Organiser     | Runs door check-in during events, verifies registered students, and exports event attendance reports.                                                                                            | `lab01/` Brief, `lab05/requirements.md` |
-| Administrator | Runs system maintenance commands, including data retention purges (`data purge`) and backup/export checks.                                                                                       | `lab03/` Data Inventory                 |
+## 3 Specific requirements
 
-### 2.3 Constraints and assumptions
+### 3.1 External interfaces
 
-**Confirmed constraints:**
-- **C-01 (Language):** The system shall be implemented in C++20. *(Source: `lab01/` Brief)*
-- **C-02 (Build system):** The project shall build using CMake (version 3.20 or higher). *(Source: `lab01/` Brief)*
-- **C-03 (Storage):** Persistent data shall be stored locally in JSON or CSV files with no external database server. *(Source: `lab01/` Brief)*
-- **C-04 (Interface):** All user interaction shall occur through a command-line interface (CLI). *(Source: `lab01/` Brief)*
+**CLI commands and exit codes:** Exit code `0` indicates success; `1` indicates a business-rule rejection; `2` indicates invalid arguments, usage error, or unauthorised role.
 
-**Assumptions:**
-- **A-01:** Every ITC student has a unique student ID assigned by the university. *(Source: `lab01/` Brief)*
-- **A-02:** The host machine system clock is accurate for evaluating past-event rules, cancellation deadlines, and check-in timestamps. *(Source: `lab04/` Architecture)*
-- **A-03:** Only one user process writes to a given data directory at a time in Release 1.0. *(Source: `lab04/` Architecture)*
+| Command | Arguments | Output (`stdout` / `stderr`) |
+|---|---|---|
+| `clubhub club register` | `--name --leader` | `stdout`: Club ID (`Pending`) |
+| `clubhub club approve` | `--club --status --role` | `stdout`: Updated `ClubStatus` |
+| `clubhub event create` | `--club --title --start --venue --cap --role` | `stdout`: Event ID |
+| `clubhub event list` | `[--club]` | `stdout`: Chronological event table |
+| `clubhub register` | `--event --student --name --email` | `stdout`: `Registered` or `Waitlisted` |
+| `clubhub cancel` | `--event --student` | `stdout`: `Cancelled` |
+| `clubhub checkin` | `--event --student --role` | `stdout`: `CheckedIn` + timestamp |
+| `clubhub report` | `--event \| --month --role` | `stdout`: Attendance summary |
+| `clubhub data purge` | `--before --role` | `stdout`: Count of anonymised records |
 
-## 3. Functional requirements
+**Storage files (`./data/`):** UTF-8 JSON files `clubs.json`, `events.json`, `registrations.json`, and `attendance.json`.
 
-| ID    | Requirement                                                                                                                                                                                     | Rationale / source                             | Verification  |
-| ----- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------- | ------------- |
-| FR-01 | The system shall allow a Club leader to create an Event with a unique ID, title, date, start time, venue, room capacity (integer greater than 0), and cancellation deadline. *(Priority: Must)* | Core event setup · `N-01, UR-01`               | Test          |
-| FR-02 | The system shall reject any Registration attempt for an Event whose start time is earlier than the current system timestamp. *(Priority: Must)*                                                 | Past-event rule · `N-02, UR-02`                | Test          |
-| FR-03 | The system shall prevent a Student from holding more than one active Registration for the same Event. *(Priority: Must)*                                                                        | Prevents duplicate seat counts · `N-02, UR-03` | Test          |
-| FR-04 | The system shall place a Student onto the Event Waiting list when a Registration is requested for an Event at full room capacity. *(Priority: Must)*                                            | Capacity enforcement · `N-02, UR-04`           | Test          |
-| FR-05 | The system shall allow a Student to cancel an active Registration before the Event cancellation deadline. *(Priority: Must)*                                                                    | Frees unused seats · `N-03, UR-05`             | Test          |
-| FR-06 | The system shall promote the earliest Student on the Waiting list to an active Registration when an active Registration is cancelled before the Event start time. *(Priority: Should)*          | Fair FIFO seat allocation · `N-03, UR-06`      | Test          |
-| FR-07 | The system shall allow an Organiser to record a Check-in for a registered Student using their student ID and store the check-in timestamp. *(Priority: Must)*                                   | Door attendance tracking · `N-04, UR-07`       | Test          |
-| FR-08 | The system shall reject a Check-in if the Student is already checked in for that Event and display the original check-in timestamp. *(Priority: Must)*                                          | Prevents duplicate check-ins · `N-04, UR-08`   | Test          |
-| FR-09 | The system shall generate an attendance report for a specified Event displaying room capacity, total registrations, total check-ins, and no-show count. *(Priority: Must)*                      | Post-event club reporting · `N-05, UR-09`      | Demonstration |
+### 3.2 Functions
+- FR-01 The system shall allow a Club leader to create an Event with a unique ID, title, start timestamp, venue, room capacity (`> 0`), and cancellation deadline (default `start - 24 h`), rejecting duplicate IDs, non-positive capacities, or deadlines after `start`.
+  Priority: Must · Source: N-01, UR-01 · Verification: test
+- FR-02 The system shall reject any Registration attempt for an Event whose start timestamp is earlier than or equal to the current system timestamp.
+  Priority: Must · Source: N-02, UR-02 · Verification: test
+- FR-03 The system shall prevent a Student from holding more than one active Registration for the same Event.
+  Priority: Must · Source: N-02, UR-03 · Verification: test
+- FR-04 The system shall place a Student onto the Event Waiting list (`Waitlisted`) when a Registration is requested for an Event at full room capacity.
+  Priority: Should · Source: N-02, UR-04 · Verification: test
+- FR-05 The system shall allow a Student to cancel an active Registration strictly before the Event cancellation deadline (`start - 24 h`) and reject cancellations at or after the deadline.
+  Priority: Must · Source: N-03, UR-05 · Verification: test
+- FR-06 The system shall promote the earliest `Waitlisted` Student to `Registered` when an active Registration is cancelled before the Event start timestamp.
+  Priority: Should · Source: N-03, UR-06 · Verification: test
+- FR-07 The system shall allow an Organiser to record a Check-in for a `Registered` Student using their student ID and store the check-in timestamp.
+  Priority: Must · Source: N-04, UR-07 · Verification: test
+- FR-08a The system shall reject a Check-in if the Student is already `CheckedIn`, unregistered, `Cancelled`, `Waitlisted`, or unknown for that Event.
+  Priority: Must · Source: N-04, UR-08 · Verification: test
+- FR-08b The system shall display the original check-in timestamp when rejecting a duplicate Check-in.
+  Priority: Must · Source: N-04, UR-08 · Verification: test
+- FR-09 The system shall generate an attendance report for a specified Event displaying room capacity, total active registrations, total check-ins, and no-show count, and return an error if the Event ID does not exist.
+  Priority: Must · Source: N-05, UR-09 · Verification: test
+- FR-10 The system shall register a Club with `ClubStatus = Pending` and allow an Administrator to set it to `Approved` or `Rejected`.
+  Priority: Must · Source: Brief, N-01 · Verification: test
+- FR-11 The system shall reject Event creation if the parent Club does not have `ClubStatus = Approved`.
+  Priority: Must · Source: Brief, N-07 · Verification: test
+- FR-12 The system shall list published Events of `Approved` clubs sorted chronologically by start timestamp.
+  Priority: Must · Source: N-06 · Verification: test
+- FR-13 The system shall generate a monthly activity report per Club showing event count, total registrations, and total check-ins.
+  Priority: Should · Source: Brief, N-05 · Verification: test
+- FR-14 The system shall verify the caller's `--role` against a local configuration token before executing restricted commands (`club approve`, `event create`, `checkin`, `report`, `data purge`) and exit with code `2` on authorisation failure.
+  Priority: Must · Source: N-13, Lab-03 · Verification: test
+- FR-15 The system shall anonymise student PII in attendance records whose Event date is older than 12 months when `data purge` is run by an Administrator.
+  Priority: Must · Source: N-14, Lab-03 · Verification: test
 
-## 4. Non-functional requirements
+### 3.3 Usability (interaction capability)
+- NFR-01 In a trial of 10 first-time Student users using only `--help`, at least 8 shall complete an Event registration in at most 60 seconds without external assistance.
+  Priority: Could · Source: Lab-02 S-01 · Verification: demonstration
+- NFR-02a Every rejected command or invalid input shall output a single-line error message to `stderr` stating the cause and expected format.
+  Priority: Could · Source: Lab-02 S-02 · Verification: test
+- NFR-02b Every rejected command or invalid input shall return a non-zero exit code (`1` for rule rejection, `2` for usage/authorisation error).
+  Priority: Could · Source: Lab-02 S-02 · Verification: test
 
-| ID     | Quality attribute | Measurable requirement                                                                                                                                                                                                             | Verification  |
-| ------ | ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------- |
-| NFR-01 | Usability         | A first-time Student using only the CLI `--help` output shall complete an Event registration in at most 60 seconds without external assistance. *(Source: Lab-02 S-01)*                                                            | Demonstration |
-| NFR-02 | Usability         | Every rejected command or invalid input shall output a single-line error message to `stderr` stating the cause and expected format, and exit with a non-zero status code. *(Source: Lab-02 S-02)*                                  | Inspection    |
-| NFR-03 | Performance       | The system shall complete a single Student Check-in (lookup, update, and file save) in at most 500 ms for an Event with up to 500 registered Students. *(Source: Lab-02 S-03)*                                                     | Test          |
-| NFR-04 | Performance       | The system shall generate a monthly attendance report covering up to 40 Events and 5,000 total Registrations in at most 2 seconds. *(Source: Lab-02 S-04)*                                                                         | Test          |
-| NFR-05 | Reliability       | The system shall write data file updates atomically (write to temporary file, then rename) so that an unexpected process termination during a write results in 0 corrupted records in existing data files. *(Source: Lab-02 S-05)* | Test          |
-| NFR-06 | Reliability       | After an unexpected process termination, the system shall restart and accept Check-in commands within 3 seconds without manual file repair. *(Source: Lab-02 S-06)*                                                                | Test          |
+### 3.4 Performance
+- NFR-03 On a reference laptop (8 GB RAM, SSD), the 95th-percentile latency across 30 runs for a single Student Check-in shall be at most 500 ms for an Event with 500 registered Students.
+  Priority: Could · Source: Lab-02 S-03 · Verification: test
+- NFR-04 On a reference laptop (8 GB RAM, SSD), the 95th-percentile latency across 30 runs to generate a monthly attendance report covering 40 Events and 5,000 Registrations shall be at most 2 seconds.
+  Priority: Could · Source: Lab-02 S-04 · Verification: test
 
-## 5. Data and privacy requirements
+### 3.5 Reliability
+- NFR-05 An unexpected process termination (killed before write, mid-write, or before rename) shall leave 0 corrupted records in existing JSON data files.
+  Priority: Could · Source: Lab-02 S-05 · Verification: test
+- NFR-06 After an unexpected process termination with 500 stored Registrations, the system shall restart and accept Check-in commands within 3 seconds (95th percentile over 10 restarts) without manual file repair.
+  Priority: Could · Source: Lab-02 S-06 · Verification: test
 
-| Data field         | Purpose                                                                       | Who may access                                                                         | Retention / deletion                                                                                          | Source requirement  |
-| ------------------ | ----------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- | ------------------- |
-| Student ID         | Uniquely identify a Student for registration, waiting list, and check-in.     | Club leader, Organiser, Administrator (public event views show aggregate counts only). | Permanently deleted or anonymised from attendance records older than 12 months via `data purge`.              | Lab-03 DI-01, PR-01 |
-| Student full name  | Verify Student identity at door check-in and in club attendee lists.          | Club leader, Organiser (requires authorised role flag/token).                          | Permanently deleted or anonymised from attendance records older than 12 months via `data purge`.              | Lab-03 DI-02, PR-02 |
-| ITC email address  | Contact registered Students regarding event updates if needed by Club leader. | Club leader only (never exposed in public CLI output).                                 | Permanently deleted or anonymised from attendance records older than 12 months via `data purge`.              | Lab-03 DI-03, PR-02 |
-| Check-in timestamp | Record attendance and compute no-show statistics.                             | Club leader, Organiser, Administrator.                                                 | Retained in anonymised aggregate monthly reports after 12 months; link to Student ID removed on `data purge`. | Lab-03 DI-04, PR-03 |
+### 3.6 Security and privacy
+- PR-01 The system shall collect Student ID, full name, and ITC email at Registration and display Student ID only to Club leader, Organiser, and Administrator roles (public views show aggregate counts only).
+  Priority: Should · Source: Lab-03 DI-01 · Verification: test
+- PR-02 The system shall restrict Student full name and ITC email visibility to Club leader and Organiser roles for their own club's Events.
+  Priority: Should · Source: Lab-03 DI-02, DI-03 · Verification: test
+- PR-03 The system shall anonymise Student ID, full name, and ITC email in attendance records older than 12 months from the Event date when `data purge` runs, retaining only aggregate counts.
+  Priority: Should · Source: Lab-03 DI-04 · Verification: test
+- PR-04 The system shall not collect or store student phone numbers, home addresses, or national ID numbers.
+  Priority: Should · Source: Lab-03 DI-01, C1 · Verification: inspection
 
-*Data minimisation rule (PR-04):* The system shall not collect or store student phone numbers, home addresses, or national ID numbers. *(Source: Lab-03 DI-01)*
+### 3.7 Design constraints
+- C-01 The core shall be implemented in C++20.
+- C-02 The project shall build using CMake 3.20 or higher.
+- C-03 Persistent data shall be stored locally in UTF-8 JSON files (`./data/`) with no external database server.
+- C-04 All user interaction in Release 1.0 shall occur through a command-line interface (CLI).
+- C-05 Data file updates shall be written atomically via a temporary file followed by rename.
 
-## 6. External interface requirements
+## 4 Verification
 
-- **User interface:** Command-Line Interface (CLI) invoked via terminal arguments (`stdin`/`argv`), writing structured text output to `stdout` and error diagnostics to `stderr` with standard exit codes (`0` on success, non-zero on error). Core subcommands: `event create`, `event list`, `register`, `cancel`, `checkin`, `report attendance`, and `data purge`.
-- **Software interfaces / storage:** Local UTF-8 encoded JSON (or CSV) files stored in a configurable data directory (`./data/`): `events.json`, `registrations.json`, and `attendance.json`. Built with C++20 standard library and CMake 3.20+.
-- **Communications:** None in Release 1.0 (fully offline, local execution).
+| Requirement IDs | Method | Verification details |
+|---|---|---|
+| FR-01 to FR-15 | Test | Automated unit and integration tests covering valid flows, boundaries (past, full, duplicate, 24 h deadline), role checks, and `data purge`. |
+| NFR-01 | Demonstration | Timed trial with 10 first-time users using `--help` (`>= 8/10` within 60 s). |
+| NFR-02a, NFR-02b | Test | Automated CLI tests checking single-line `stderr` format and exit codes `1`/`2`. |
+| NFR-03, NFR-04 | Test | Automated benchmark (30 runs, 95th percentile) on 500-registration and 40-event/5,000-registration datasets. |
+| NFR-05, NFR-06 | Test | Fault-injection kill tests verifying 0 corrupted records and restart `<= 3 s`. |
+| PR-01 to PR-03 | Test | Automated privacy tests verifying role filtering and 12-month `data purge` anonymisation. |
+| PR-04, C-01 to C-05 | Inspection | Schema, `CMakeLists.txt`, and source inspection confirming C++20, JSON atomic writes, and excluded PII fields. |
 
-## 7. Acceptance and verification summary
+## 5 Appendices
 
-| Requirement IDs             | Acceptance / verification method                                                                                                             | Evidence location                         |
-| --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------- |
-| FR-01 to FR-08              | Automated unit and integration tests covering valid flows, past-event rejection, duplicates, waiting list promotion, and check-in rules.     | `tests/test_functional.cpp` / CI test log |
-| FR-09, NFR-01               | Live CLI demonstration of attendance report output and timed first-time user registration trial (≤ 60 s).                                    | `lab05/demo-log.md`                       |
-| NFR-02, C-01 to C-04, PR-04 | Code, `CMakeLists.txt`, and data-schema inspection confirming C++20, CMake, local JSON/CSV storage, CLI error format, and data minimisation. | Peer review checklist & `CMakeLists.txt`  |
-| NFR-03, NFR-04              | Automated performance benchmarks (500 registrations check-in ≤ 500 ms; 40 events / 5,000 registrations report ≤ 2 s).                        | `tests/test_performance.cpp`              |
-| NFR-05, NFR-06              | Fault-injection and process-restart tests verifying atomic writes (0 corrupted records) and restart readiness (≤ 3 s).                       | `tests/test_reliability.cpp`              |
-| PR-01 to PR-03              | Automated privacy tests verifying role-restricted output and `data purge` removal of PII older than 12 months.                               | `tests/test_privacy.cpp`                  |
+### 5.1 Assumptions and dependencies
+- **A-01:** Every ITC student has a unique student ID assigned by the university.
+- **A-02:** The host machine system clock is accurate for evaluating past-event rules, cancellation deadlines, and check-in timestamps.
+- **A-03:** Only one user process writes to `./data/` at a time in Release 1.0.
+- **A-04 (Resolved decisions):** Storage format is locked to JSON (`C-03`), and the 24-hour cancellation deadline has no manual per-event override in Release 1.0 (`FR-05`).
 
-## 8. Traceability and open issues
-
-- **Requirements baseline and version:** Derived from `lab05/requirements.md` v0.1, `lab02/` scenarios, and `lab03/` data inventory. Target baseline: `srs-v1.0` after partner peer review.
-- **Unresolved decisions / conflicts:**
-  - Confirm final storage format choice between JSON and CSV before sprint 1 implementation begins.
-  - Confirm whether Club leaders can override the cancellation deadline manually for special cases.
-- **Exclusions and deferred needs:** Web/mobile UI, Telegram/email notifications, paid ticketing, university SSO, and multi-device cloud sync are deferred to future releases.
+### 5.2 Glossary
+See Section `1.4 Definitions` for domain terms (`Club`, `Event`, `Registration`, `No-show`, `PII`, `FIFO`, `Release 1.0`). Additional abbreviations: **SRS** (Software Requirements Specification), **CLI** (Command-Line Interface), **FR/NFR/PR** (Functional / Non-Functional / Privacy Requirement), **MoSCoW** (Must / Should / Could / Won't).
