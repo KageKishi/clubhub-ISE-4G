@@ -13,12 +13,12 @@
 | --------------------------- | ------------------------------------------------------- |
 | Client / stakeholder        | Teacher Assistant / (playing Club leader and Organiser) |
 | Interviewer (Product Owner) | Keo Vimeanrathbosba                                     |
-| Note-taker                  | Sreu Visal                                              |
+| Note-taker                  | Song Vansak                                            |
 | Timekeeper                  | Song Vansak                                             |
-| Date and time               | Song Vansak                                             |
-| Location / call link        | Lor Hengleap                                            |
-| Duration                    | 20 min                                                  |
-| Consent to take notes       | Keo Vimeanrathbosba                                     |
+| Date and time               | 16/December/2026 7:45PM                                          |
+| Location / call link        | Room J603                                           |
+| Duration                    | 10 mins                                                  |
+| Consent to take notes       | Mr. Tal Tongsreng (Client)                              |
 
 ---
 
