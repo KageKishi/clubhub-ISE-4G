@@ -100,7 +100,7 @@ Read one task at a time. Do not point at buttons or mention screen names.
 | --- | --------------------------------------------------------------------------- | ------ | -------- | ---------------------- | ----------------------------------------------------------------------- |
 | F1  | Both users asked "until when can I cancel?" before confirming registration  | U1, U2 | Major    | `FR-05`, `US-02`, `US-04` | `CR-001`: display cancellation deadline on event list and detail view   |
 | F2  | Both users did not notice `e02` was full until after opening event detail   | U1, U2 | Minor    | `FR-04`, `FR-12`, `US-02`, `US-06` | `CR-002`: show `FULL · waiting list` indicator in the event list        |
-| F3  | Task "cancel" took 70 s for U1: `My registrations` link was hard to find    | U1     | Minor    | `US-04`                | No requirement change; design note for Lab-06                           |
+| F3  | Task "cancel" took 20 s for U1: `My registrations` link was hard to find    | U1     | Minor    | `US-04`                | No requirement change; design note for Lab-06                           |
 
 ---
 
