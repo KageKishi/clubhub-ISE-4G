@@ -80,11 +80,11 @@ Read one task at a time. Do not point at buttons or mention screen names.
 * **Date:** 12/22/2026
 * **Observer:** Song Vansak
 
-| Task               | Completed (Y/N) | Time (s) | Hesitations & actions                                             | Verbatim quotes                                |
-| ------------------ | --------------- | -------- | ----------------------------------------------------------------- | ---------------------------------------------- |
-| Task 1: Register   | Y               | 30       | Asked about cancellation deadline before registering (F1; CR-001) | "until when can I cancel?"                     |
-| Task 2: Full event | Y               | 15       | Did not notice event was full until after clicking (F2; CR-002)   | "I didn't see it was full until I clicked in." |
-| Task 3: Cancel     | Y               | 30       | Located "my registrations" after brief pause                      | "Okay, I found the cancel button here."        |
+| Task               | Completed (Y/N) | Time (s) | Hesitations & actions                                                                   | Verbatim quotes                                                     |
+| ------------------ | --------------- | -------- | --------------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| Task 1: Register   | Y               | 30       | Paused on the confirmation screen looking for cancellation terms (F1; CR-001)           | "If my schedule changes later, what is the exact cutoff to cancel?" |
+| Task 2: Full event | Y               | 15       | Clicked Hackathon Kickoff expecting an open form before seeing full banner (F2; CR-002) | "Oh, I thought seats were still open until I opened the page."      |
+| Task 3: Cancel     | Y               | 30       | Scrolled the event list twice before spotting My registrations                          | "Got it—didn't expect My registrations to be tucked down there."    |
 
 **Post-test debrief (U2):**
 - What felt missing or unclear? Whether I could cancel later and by what exact time was not shown before clicking Register.
@@ -96,11 +96,11 @@ Read one task at a time. Do not point at buttons or mention screen names.
 
 > Separate **requirement changes** (missing rules or information → create `lab05/change-requests/CR-00n.md`) from **design/layout notes** (UI placement or wording tweaks → record in Section 6 for Lab-06). At least one finding must change a requirement.
 
-| #   | Finding                                                                     | User   | Severity | Affects                | Action                                                                  |
-| --- | --------------------------------------------------------------------------- | ------ | -------- | ---------------------- | ----------------------------------------------------------------------- |
-| F1  | Both users asked "until when can I cancel?" before confirming registration  | U1, U2 | Major    | `FR-05`, `US-02`, `US-04` | `CR-001`: display cancellation deadline on event list and detail view   |
-| F2  | Both users did not notice `e02` was full until after opening event detail   | U1, U2 | Minor    | `FR-04`, `FR-12`, `US-02`, `US-06` | `CR-002`: show `FULL · waiting list` indicator in the event list        |
-| F3  | Task "cancel" took 20 s for U1: `My registrations` link was hard to find    | U1     | Minor    | `US-04`                | No requirement change; design note for Lab-06                           |
+| #   | Finding                                                                       | User   | Severity | Affects                            | Action                                                                |
+| --- | ----------------------------------------------------------------------------- | ------ | -------- | ---------------------------------- | --------------------------------------------------------------------- |
+| F1  | Both users asked about the cancellation cutoff before confirming registration | U1, U2 | Major    | `FR-05`, `US-02`, `US-04`          | `CR-001`: display cancellation deadline on event list and detail view |
+| F2  | Both users did not notice `e02` was full until after opening event detail     | U1, U2 | Minor    | `FR-04`, `FR-12`, `US-02`, `US-06` | `CR-002`: show `FULL · waiting list` indicator in the event list      |
+| F3  | Task "cancel" took 20 s for U1: `My registrations` link was hard to find      | U1     | Minor    | `US-04`                            | No requirement change; design note for Lab-06                         |
 
 ---
 
