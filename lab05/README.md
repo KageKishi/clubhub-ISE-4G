@@ -17,6 +17,9 @@ Completed Requirement Engineering artifacts for **ITC Club Hub** (Team ISE-4G), 
 | `srs-review.md`        | Peer-review findings on the partner team's SRS and resolutions                  |
 | `backlog.csv`          | Estimated and MoSCoW-prioritised story backlog with GitHub issue links          |
 | `traceability.csv`     | Requirement-to-source, story, design, and planned GoogleTest links              |
+| `prototype/index.html` | Offline clickable registration wireframe (Challenge)                            |
+| `prototype-validation.md` | External usability test protocol, session logs, and findings (Challenge)     |
+| `change-requests/CR-001.md` | Change request template linked to prototype validation findings (Challenge) |
 | `README.md`            | Lab 05 overview, inputs reused, backlog metrics, quadrant chart, and change log |
 
 ## Inputs reused
@@ -64,8 +67,8 @@ quadrantChart
 
 ## Traceability gaps
 
-- `NFR-01` (first-time registration ≤ 60 s using CLI `--help`): marked `gap` in `traceability.csv` for automated GoogleTest because it is verified by a timed live user demonstration (`lab05/demo-log.md`) rather than a unit test.
-- All `FR-01`–`FR-09`, `NFR-02`–`NFR-06`, and `PR-01`–`PR-04` rows have `design_element` set to `TBD (Lab-06)` until the UML/architecture models are created in Lab 06.
+- `FR-10` (register/approve a Club), `NFR-01` (first-time registration ≤ 60 s via `--help`), `NFR-02a`/`NFR-02b` (CLI single-line `stderr` error & exit codes), `NFR-05` (atomic write crash safety), `NFR-06` (restart ≤ 3 s), and `PR-04` (excluded PII fields) are marked `gap` in `traceability.csv` because they are not yet linked to a story ID in `backlog.csv`.
+- All `FR-01`–`FR-15`, `NFR-01`–`NFR-06`, and `PR-01`–`PR-04` rows have `design_element` set to `TBD (Lab-06)` until the UML/architecture models are created in Lab 06.
 - Task 3 now provides 18 detailed stories (`US-01`–`US-18`) with two Gherkin scenarios each and INVEST checks for `US-08`, `US-11`, and `US-15`.
 - `UC-02 Register for an event` is complete with five main steps, past-event, duplicate, full-event, invalid-ID, and storage-failure alternatives, plus its Mermaid activity flow.
 
