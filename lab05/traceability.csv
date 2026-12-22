@@ -6,10 +6,18 @@ FR-04,N-02 UR-04,US-02,TBD (Lab-06),RegistrationService_AddsToWaitingListWhenFul
 FR-05,N-03 UR-05,US-04,TBD (Lab-06),RegistrationService_CancelsBeforeDeadline,planned
 FR-06,N-03 UR-06,US-06,TBD (Lab-06),WaitingListService_PromotesFirstStudentOnCancel,planned
 FR-07,N-04 UR-07,US-03,TBD (Lab-06),CheckInService_RecordsTimestampForRegisteredStudent,planned
-FR-08,N-04 UR-08,US-03,TBD (Lab-06),CheckInService_RejectsDuplicateCheckIn,planned
+FR-08a,N-04 UR-08,US-03,TBD (Lab-06),CheckInService_RejectsDuplicateOrUnregisteredCheckIn,planned
+FR-08b,N-04 UR-08,US-03,TBD (Lab-06),CheckInService_DisplaysOriginalTimestampOnDuplicate,planned
 FR-09,N-05 UR-09,US-05,TBD (Lab-06),ReportService_ComputesAttendanceAndNoShows,planned
+FR-10,Brief N-01,,TBD (Lab-06),ClubService_RegistersPendingClubAndApprovesOrRejects,gap
+FR-11,Brief N-07,US-01,TBD (Lab-06),EventService_RejectsCreationForUnapprovedClub,planned
+FR-12,N-06,US-10,TBD (Lab-06),EventService_ListsApprovedClubEventsChronologically,planned
+FR-13,Brief N-05,US-09,TBD (Lab-06),ReportService_GeneratesMonthlyActivityReportPerClub,planned
+FR-14,N-13 Lab-03,US-08,TBD (Lab-06),AuthService_VerifiesRoleTokenForRestrictedCommands,planned
+FR-15,N-14 Lab-03,US-07,TBD (Lab-06),PrivacyService_AnonymisesPiiOlderThan12Months,planned
 NFR-01,Lab-02 S-01,,TBD (Lab-06),CliUsability_FirstTimeRegistrationUnder60s,gap
-NFR-02,Lab-02 S-02,,TBD (Lab-06),CliParser_OutputsSingleLineErrorAndNonZeroExit,gap
+NFR-02a,Lab-02 S-02,,TBD (Lab-06),CliParser_OutputsSingleLineErrorToStderr,gap
+NFR-02b,Lab-02 S-02,,TBD (Lab-06),CliParser_ReturnsNonZeroExitCodeOnRejection,gap
 NFR-03,Lab-02 S-03,US-03,TBD (Lab-06),CheckInService_CompletesUnder500msFor500Registrations,planned
 NFR-04,Lab-02 S-04,US-09,TBD (Lab-06),ReportService_GeneratesMonthlyReportUnder2s,planned
 NFR-05,Lab-02 S-05,,TBD (Lab-06),FileStorage_AtomicWritePreservesPreviousDataOnCrash,gap
