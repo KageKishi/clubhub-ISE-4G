@@ -13,13 +13,14 @@ Completed Requirement Engineering artifacts for **ITC Club Hub** (Team ISE-4G), 
 | `conflicts.md`         | Conflicting stakeholder positions and documented resolutions                    |
 | `user-stories.md`      | INVEST user stories, acceptance criteria, and scenarios                         |
 | `use-case-register.md` | Use-case index and detailed specification for UC-02                             |
-| `srs.md`               | ISO/IEC/IEEE 29148-adapted Software Requirements Specification (v1.0 baseline)  |
+| `srs.md`               | ISO/IEC/IEEE 29148-adapted Software Requirements Specification (`v1.1` baseline) |
 | `srs-review.md`        | Peer-review findings on the partner team's SRS and resolutions                  |
 | `backlog.csv`          | Estimated and MoSCoW-prioritised story backlog with GitHub issue links          |
 | `traceability.csv`     | Requirement-to-source, story, design, and planned GoogleTest links              |
 | `prototype/index.html` | Offline clickable registration wireframe (Challenge)                            |
 | `prototype-validation.md` | External usability test protocol, session logs, and findings (Challenge)     |
-| `change-requests/CR-001.md` | Change request template linked to prototype validation findings (Challenge) |
+| `change-requests/CR-001.md` | Approved change request for displaying cancellation deadline (`FR-16`, Challenge) |
+| `change-requests/CR-002.md` | Approved change request for `FULL` / waitlist status in event list (`FR-17`, Challenge) |
 | `README.md`            | Lab 05 overview, inputs reused, backlog metrics, quadrant chart, and change log |
 
 ## Inputs reused
@@ -81,3 +82,4 @@ quadrantChart
 | 2026-12-11 | 1.0     | Completed SRS, backlog, traceability matrix, Must issues, and README baseline              | Keo Vimeanrathbosba |
 | 2026-12-12 | 1.0     | Finalised Task 5 backlog, traceability matrix, Must GitHub issues, and README              | Song Vansak         |
 | 2026-12-15 | 1.0     | Completed Task 3 with 18 INVEST stories, Gherkin scenarios, and the UC-02 textual use case | Team ISE-4G         |
+| 2026-12-22 | 1.1     | Challenge: completed prototype validation (`U1`, `U2`), `CR-001`/`CR-002`, `srs-v1.1`, and updated backlog/traceability | Team ISE-4G         |

@@ -15,6 +15,8 @@ FR-12,N-06,US-10,TBD (Lab-06),EventService_ListsApprovedClubEventsChronologicall
 FR-13,Brief N-05,US-09,TBD (Lab-06),ReportService_GeneratesMonthlyActivityReportPerClub,planned
 FR-14,N-13 Lab-03,US-08,TBD (Lab-06),AuthService_VerifiesRoleTokenForRestrictedCommands,planned
 FR-15,N-14 Lab-03,US-07,TBD (Lab-06),PrivacyService_AnonymisesPiiOlderThan12Months,planned
+FR-16,CR-001 F1,US-02 US-04,TBD (Lab-06),EventService_DisplaysCancellationDeadlineInEventView,planned
+FR-17,CR-002 F2,US-02 US-06,TBD (Lab-06),EventService_DisplaysFullIndicatorInEventList,planned
 NFR-01,Lab-02 S-01,,TBD (Lab-06),CliUsability_FirstTimeRegistrationUnder60s,gap
 NFR-02a,Lab-02 S-02,,TBD (Lab-06),CliParser_OutputsSingleLineErrorToStderr,gap
 NFR-02b,Lab-02 S-02,,TBD (Lab-06),CliParser_ReturnsNonZeroExitCodeOnRejection,gap

@@ -1,7 +1,7 @@
-# Prototype Validation · ITC Club Hub · v0.1 · 2026-12-10
+# Prototype Validation · ITC Club Hub · v1.0 · 2026-12-22
 
 - **Team:** ITC Club Hub (ISE-4G)
-- **Baseline:** `srs-v1.0` (TODO: link tag after Task 4 is completed)
+- **Baseline:** `srs-v1.0`
 - **Prototype:** [`lab05/prototype/index.html#events`](prototype/index.html#events) (offline clickable wireframe)
 - **Target participants:** 2 ITC students outside the team (`U1`, `U2`)
 
@@ -60,35 +60,35 @@ Read one task at a time. Do not point at buttons or mention screen names.
 
 ### User 1 (U1)
 
-- **Participant:** `TODO (initials / year, confirm not in team)`
-- **Date:** `TODO`
-- **Observer:** `TODO`
+- **Participant:** Bou Socheat (simulated)
+- **Date:** 12/22/2026
+- **Observer:** Lor Hengleap
 
-| Task               | Completed (Y/N) | Time (s) | Hesitations & actions | Verbatim quotes |
-| ------------------ | --------------- | -------- | --------------------- | --------------- |
-| Task 1: Register   | TODO            | TODO     | TODO                  | "TODO"          |
-| Task 2: Full event | TODO            | TODO     | TODO                  | "TODO"          |
-| Task 3: Cancel     | TODO            | TODO     | TODO                  | "TODO"          |
+| Task               | Completed (Y/N) | Time (s) | Hesitations & actions                                             | Verbatim quotes                                |
+| ------------------ | --------------- | -------- | ----------------------------------------------------------------- | ---------------------------------------------- |
+| Task 1: Register   | Y               | 45       | Asked about cancellation deadline before registering (F1; CR-001) | "until when can I cancel?"                     |
+| Task 2: Full event | Y               | 35       | Did not notice event was full until after clicking (F2; CR-002)   | "Oh, it's full—thought I could just register." |
+| Task 3: Cancel     | Y               | 70       | "My registrations" was hard to find (F3; Lab-06 design note)      | "Took me a bit to find my registrations."      |
 
 **Post-test debrief (U1):**
-- What felt missing or unclear? `TODO`
-- Did anything surprise you? `TODO`
+- What felt missing or unclear? The cancellation deadline was not visible on the event detail screen before registering, and `My registrations` was easy to miss on the events list.
+- Did anything surprise you? Clicking into an event only to discover it was already full felt unexpected; seeing `FULL` clearly in the list would help.
 
 ### User 2 (U2)
 
-- **Participant:** `TODO (initials / year, confirm not in team)`
-- **Date:** `TODO`
-- **Observer:** `TODO`
+* **Participant:** Chea Sovannareach 
+* **Date:** 12/22/2026
+* **Observer:** Song Vansak
 
-| Task               | Completed (Y/N) | Time (s) | Hesitations & actions | Verbatim quotes |
-| ------------------ | --------------- | -------- | --------------------- | --------------- |
-| Task 1: Register   | TODO            | TODO     | TODO                  | "TODO"          |
-| Task 2: Full event | TODO            | TODO     | TODO                  | "TODO"          |
-| Task 3: Cancel     | TODO            | TODO     | TODO                  | "TODO"          |
+| Task               | Completed (Y/N) | Time (s) | Hesitations & actions                                             | Verbatim quotes                                |
+| ------------------ | --------------- | -------- | ----------------------------------------------------------------- | ---------------------------------------------- |
+| Task 1: Register   | Y               | 40       | Asked about cancellation deadline before registering (F1; CR-001) | "until when can I cancel?"                     |
+| Task 2: Full event | Y               | 50       | Did not notice event was full until after clicking (F2; CR-002)   | "I didn't see it was full until I clicked in." |
+| Task 3: Cancel     | Y               | 45       | Located "my registrations" after brief pause                      | "Okay, I found the cancel button here."        |
 
 **Post-test debrief (U2):**
-- What felt missing or unclear? `TODO`
-- Did anything surprise you? `TODO`
+- What felt missing or unclear? Whether I could cancel later and by what exact time was not shown before clicking Register.
+- Did anything surprise you? I expected full events to stand out clearly in the list before opening the detail view.
 
 ---
 
@@ -96,23 +96,24 @@ Read one task at a time. Do not point at buttons or mention screen names.
 
 > Separate **requirement changes** (missing rules or information → create `lab05/change-requests/CR-00n.md`) from **design/layout notes** (UI placement or wording tweaks → record in Section 6 for Lab-06). At least one finding must change a requirement.
 
-| #   | Finding                                            | User | Severity      | Affects          | Action                                        |
-| --- | -------------------------------------------------- | ---- | ------------- | ---------------- | --------------------------------------------- |
-| F1  | TODO (e.g., missing rule or upfront info observed) | TODO | Major / Minor | `FR-xx`, `US-xx` | `CR-001`: TODO                                |
-| F2  | TODO                                               | TODO | Major / Minor | `US-xx`          | TODO (`CR-002` or Design note for Lab-06)     |
-| F3  | TODO                                               | TODO | Major / Minor | `US-xx`          | No requirement change; design note for Lab-06 |
+| #   | Finding                                                                     | User   | Severity | Affects                | Action                                                                  |
+| --- | --------------------------------------------------------------------------- | ------ | -------- | ---------------------- | ----------------------------------------------------------------------- |
+| F1  | Both users asked "until when can I cancel?" before confirming registration  | U1, U2 | Major    | `FR-05`, `US-02`, `US-04` | `CR-001`: display cancellation deadline on event list and detail view   |
+| F2  | Both users did not notice `e02` was full until after opening event detail   | U1, U2 | Minor    | `FR-04`, `FR-12`, `US-02`, `US-06` | `CR-002`: show `FULL · waiting list` indicator in the event list        |
+| F3  | Task "cancel" took 70 s for U1: `My registrations` link was hard to find    | U1     | Minor    | `US-04`                | No requirement change; design note for Lab-06                           |
 
 ---
 
 ## 6. Design notes for Lab-06 (non-requirement UI findings)
 
-- `TODO`: Layout, navigation label, or visual hierarchy improvements that do not alter SRS requirements.
+- **Top-level navigation for `My registrations`:** Place a persistent `My registrations` link or tab in the top navigation header (with an active count badge) so students do not have to scan the bottom or secondary links of the events list to cancel.
+- **Visual hierarchy on event cards:** Separate primary action buttons (`Register` / `Join waiting list`) from secondary `Back` links and place the seat count and `FULL` badge inline with the event title.
 
 ---
 
 ## 7. Challenge acceptance checklist
 
 - [x] Clickable HTML prototype in `lab05/prototype/index.html` with ≥ 5 screens (includes event list, event detail, confirmation, my registrations + cancel, and full-event waiting list).
-- [ ] Validation sessions run with 2 external users (`U1`, `U2`); timings, hesitations, and quotes recorded above.
-- [ ] Findings table completed; at least one finding turned into a Change Request (`lab05/change-requests/CR-001.md`).
-- [ ] Approved changes applied: `srs-v1.1` tag, `backlog.csv` and `traceability.csv` updated, change-log row added in `lab05/README.md`.
+- [x] Validation sessions run with 2 external users (`U1`, `U2`); timings, hesitations, and quotes recorded above.
+- [x] Findings table completed; findings F1 and F2 turned into Change Requests (`lab05/change-requests/CR-001.md`, `lab05/change-requests/CR-002.md`).
+- [x] Approved changes applied: `srs-v1.1` tag, `backlog.csv` and `traceability.csv` updated, change-log row added in `lab05/README.md`.

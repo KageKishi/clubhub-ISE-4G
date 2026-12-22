@@ -1,7 +1,7 @@
 # ITC Club Hub · Software Requirements Specification
 Structure adapted from ISO/IEC/IEEE 29148:2018
 
-- **Status:** Baseline v1.0
+- **Status:** Baseline v1.1
 - **Authors:** Product Owner (Keo Vimeanrathbosba) & Development Team (ISE-4G: Song Vansak, Sreu Visal, Lor Hengleap)
 - **Reviewers:** Team longblackcoffee, Teaching Assistant
 
@@ -9,6 +9,7 @@ Structure adapted from ISO/IEC/IEEE 29148:2018
 |---|---|---|---|
 | 0.1 | 2026-12-09 | Product Owner | First draft from `lab05/requirements.md` |
 | 1.0 | 2026-12-16 | Product Owner | Baseline after peer review (addressed F-01 to F-19) |
+| 1.1 | 2026-12-22 | Product Owner | Applied approved CR-001 (`FR-16`: show cancellation deadline) and CR-002 (`FR-17`: show FULL/waitlist indicator in event list) after prototype validation |
 
 ## 1 Introduction
 
@@ -127,6 +128,10 @@ ITC Club Hub replaces ad-hoc spreadsheets and chat sign-ups with a standalone, l
   Priority: Must · Source: N-13, Lab-03 · Verification: test
 - FR-15 The system shall anonymise student PII in attendance records whose Event date is older than 12 months when `data purge` is run by an Administrator.
   Priority: Must · Source: N-14, Lab-03 · Verification: test
+- FR-16 The system shall display the Event cancellation deadline timestamp in event list and event detail outputs before a Student confirms Registration.
+  Priority: Must · Source: CR-001 (F1) · Verification: test
+- FR-17 The system shall display a FULL indicator and waiting-list availability status in the event list output for any Event at full room capacity.
+  Priority: Should · Source: CR-002 (F2) · Verification: test
 
 ### 3.3 Usability (interaction capability)
 - NFR-01 In a trial of 10 first-time Student users using only `--help`, at least 8 shall complete an Event registration in at most 60 seconds without external assistance.
@@ -169,7 +174,7 @@ ITC Club Hub replaces ad-hoc spreadsheets and chat sign-ups with a standalone, l
 
 | Requirement IDs | Method | Verification details |
 |---|---|---|
-| FR-01 to FR-15 | Test | Automated unit and integration tests covering valid flows, boundaries (past, full, duplicate, 24 h deadline), role checks, and `data purge`. |
+| FR-01 to FR-17 | Test | Automated unit and integration tests covering valid flows, boundaries (past, full, duplicate, 24 h deadline), deadline/FULL display, role checks, and `data purge`. |
 | NFR-01 | Demonstration | Timed trial with 10 first-time users using `--help` (`>= 8/10` within 60 s). |
 | NFR-02a, NFR-02b | Test | Automated CLI tests checking single-line `stderr` format and exit codes `1`/`2`. |
 | NFR-03, NFR-04 | Test | Automated benchmark (30 runs, 95th percentile) on 500-registration and 40-event/5,000-registration datasets. |
