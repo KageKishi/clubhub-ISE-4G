@@ -4,7 +4,7 @@ Team ISE-4G
 
 The stories follow the event lifecycle: club setup, approval, publishing, discovery, registration, waiting list, cancellation, check-in, reporting, reminders, privacy, and retention. Priority remains TBD until Task 5; Size remains TBD until estimation.
 
-## US-01 · Register a club
+### US-01 · Register a club
 
 - **As a** club leader
 - **I want** to register my club for approval
@@ -24,7 +24,7 @@ Scenario: Duplicate club name
   Then registration is rejected with "Club name already used"
 ```
 
-## US-02 · Approve or reject a club
+### US-02 · Approve or reject a club
 
 - **As an** administrator
 - **I want** to approve or reject a pending club
@@ -45,7 +45,7 @@ Scenario: Reject a club
   And no club leader receives permission to publish events for it
 ```
 
-## US-03 · Create and publish an event
+### US-03 · Create and publish an event
 
 - **As a** club leader
 - **I want** to publish an event for an approved club
@@ -65,7 +65,7 @@ Scenario: Prevent publishing for an unapproved club
   Then publishing is rejected with "Club is not approved"
 ```
 
-## US-04 · Edit event details
+### US-04 · Edit event details
 
 - **As a** club leader
 - **I want** to edit event details
@@ -86,7 +86,7 @@ Scenario: Reject an event owned by another club
   Then the change is rejected with "Event belongs to another club"
 ```
 
-## US-05 · Browse published events
+### US-05 · Browse published events
 
 - **As a** student
 - **I want** to browse published events
@@ -107,7 +107,7 @@ Scenario: View event details
   Then I see its date, start time, venue, remaining capacity, description, and cancellation deadline
 ```
 
-## US-06 · Filter events by club or date
+### US-06 · Filter events by club or date
 
 - **As a** student
 - **I want** to filter published events by club or date
@@ -126,7 +126,7 @@ Scenario: Filter by date
   Then the result contains only the event occurring today
 ```
 
-## US-07 · View club membership
+### US-07 · View club membership
 
 - **As a** student
 - **I want** to view and join club membership
@@ -145,7 +145,7 @@ Scenario: Join the same club twice
   Then the action is rejected with "Already a club member"
 ```
 
-## US-08 · Register for an available event
+### US-08 · Register for an available event
 
 - **As a** student
 - **I want** to register for an event that has a free seat
@@ -167,7 +167,7 @@ Scenario: Capacity boundary
   Then I receive "Event is full"
 ```
 
-## US-09 · Prevent duplicate registration
+### US-09 · Prevent duplicate registration
 
 - **As a** student
 - **I want** duplicate registration attempts to be rejected
@@ -188,7 +188,7 @@ Scenario: Previously cancelled registration
   Then my new RegistrationStatus is "Registered"
 ```
 
-## US-10 · Reject past-event registration
+### US-10 · Reject past-event registration
 
 - **As a** student
 - **I want** registration for past events to be rejected
@@ -207,7 +207,7 @@ Scenario: Event exactly now
   Then registration is rejected with "Event has started"
 ```
 
-## US-11 · Cancel before the deadline
+### US-11 · Cancel before the deadline
 
 - **As a** student
 - **I want** to cancel before the event deadline
@@ -228,7 +228,7 @@ Scenario: Cancel exactly at the deadline
   Then cancellation is rejected with "Cancellation deadline has passed"
 ```
 
-## US-12 · Promote the earliest waitlisted student
+### US-12 · Promote the earliest waitlisted student
 
 - **As a** student
 - **I want** an available seat to be offered in waiting-list order
@@ -249,7 +249,7 @@ Scenario: Cancel while not on the waiting list
   Then cancellation is rejected with "No active registration found"
 ```
 
-## US-13 · Join the waiting list
+### US-13 · Join the waiting list
 
 - **As a** student
 - **I want** to join a FIFO waiting list for a full event
@@ -270,7 +270,7 @@ Scenario: Duplicate waiting-list request
   Then the request is rejected with "Student is already registered or waitlisted"
 ```
 
-## US-14 · Receive an event reminder
+### US-14 · Receive an event reminder
 
 - **As a** student
 - **I want** to receive a reminder before an event
@@ -291,7 +291,7 @@ Scenario: No reminder after cancellation
   Then no reminder is created
 ```
 
-## US-15 · Check in a registered student
+### US-15 · Check in a registered student
 
 - **As an** organiser
 - **I want** to check in a registered student using their student ID
@@ -311,7 +311,7 @@ Scenario: Student is not registered
   Then check-in is rejected with "Student is not registered"
 ```
 
-## US-16 · Reject duplicate check-in
+### US-16 · Reject duplicate check-in
 
 - **As an** organiser
 - **I want** duplicate check-in attempts to be rejected
@@ -332,7 +332,7 @@ Scenario: Registered student check-in is retried after save recovery
   Then no second attendance record is created
 ```
 
-## US-17 · View event attendance
+### US-17 · View event attendance
 
 - **As an** organiser
 - **I want** to view the attendee list and attendance totals for my event
@@ -354,7 +354,7 @@ Scenario: Hide another club attendee list
   Then access is denied
 ```
 
-## US-18 · Generate and purge reports
+### US-18 · Generate and purge reports
 
 - **As an** administrator
 - **I want** to generate a monthly attendance report and purge expired attendance data
