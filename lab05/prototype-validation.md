@@ -66,9 +66,9 @@ Read one task at a time. Do not point at buttons or mention screen names.
 
 | Task               | Completed (Y/N) | Time (s) | Hesitations & actions                                             | Verbatim quotes                                |
 | ------------------ | --------------- | -------- | ----------------------------------------------------------------- | ---------------------------------------------- |
-| Task 1: Register   | Y               | 45       | Asked about cancellation deadline before registering (F1; CR-001) | "until when can I cancel?"                     |
-| Task 2: Full event | Y               | 35       | Did not notice event was full until after clicking (F2; CR-002)   | "Oh, it's full—thought I could just register." |
-| Task 3: Cancel     | Y               | 70       | "My registrations" was hard to find (F3; Lab-06 design note)      | "Took me a bit to find my registrations."      |
+| Task 1: Register   | Y               | 25       | Asked about cancellation deadline before registering (F1; CR-001) | "until when can I cancel?"                     |
+| Task 2: Full event | Y               | 20       | Did not notice event was full until after clicking (F2; CR-002)   | "Oh, it's full—thought I could just register." |
+| Task 3: Cancel     | Y               | 20       | "My registrations" was hard to find (F3; Lab-06 design note)      | "Took me a bit to find my registrations."      |
 
 **Post-test debrief (U1):**
 - What felt missing or unclear? The cancellation deadline was not visible on the event detail screen before registering, and `My registrations` was easy to miss on the events list.
@@ -82,9 +82,9 @@ Read one task at a time. Do not point at buttons or mention screen names.
 
 | Task               | Completed (Y/N) | Time (s) | Hesitations & actions                                             | Verbatim quotes                                |
 | ------------------ | --------------- | -------- | ----------------------------------------------------------------- | ---------------------------------------------- |
-| Task 1: Register   | Y               | 40       | Asked about cancellation deadline before registering (F1; CR-001) | "until when can I cancel?"                     |
-| Task 2: Full event | Y               | 50       | Did not notice event was full until after clicking (F2; CR-002)   | "I didn't see it was full until I clicked in." |
-| Task 3: Cancel     | Y               | 45       | Located "my registrations" after brief pause                      | "Okay, I found the cancel button here."        |
+| Task 1: Register   | Y               | 30       | Asked about cancellation deadline before registering (F1; CR-001) | "until when can I cancel?"                     |
+| Task 2: Full event | Y               | 15       | Did not notice event was full until after clicking (F2; CR-002)   | "I didn't see it was full until I clicked in." |
+| Task 3: Cancel     | Y               | 30       | Located "my registrations" after brief pause                      | "Okay, I found the cancel button here."        |
 
 **Post-test debrief (U2):**
 - What felt missing or unclear? Whether I could cancel later and by what exact time was not shown before clicking Register.
