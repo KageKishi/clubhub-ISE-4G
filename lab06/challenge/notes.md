@@ -1,0 +1,3 @@
+# Monthly activity report · design notes
+
+The Software Engineering course can add a web layer that exposes the report through a REST API without changing the report calculation in `ReportService`. A database-backed storage component can replace the CSV-backed repositories while continuing to implement the `EventRepository` and `RegistrationRepository` interfaces. Authentication can be added at the CLI and web entry points so only administrators can request cross-club reports. A browser or mobile client can call the same report service through the web layer. The `clubhub_core` component and its repository interfaces can remain unchanged as these new adapters are added. The CLI can also remain available as a client of the same core for local administration and testing.

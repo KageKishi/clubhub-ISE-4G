@@ -1,0 +1,16 @@
+id,stakeholder,need,source,type_guess,notes
+N-01,Club leader,"Create and publish club events with title, date, time, venue, capacity, and cancellation deadline",Q4,F,Maps to FR-01
+N-02,Student,"Register for upcoming club events without exceeding room capacity or registering twice",Q5,F,Maps to FR-02 FR-03 FR-04
+N-03,Student,"Cancel a registration before the event deadline so another student can take the seat",Q6,F,Maps to FR-05 FR-06; see FQ1
+N-04,Organiser,"Check in registered students at the door and block duplicate check-ins",Q3,F,Maps to FR-07 FR-08
+N-05,Club leader,"View post-event attendance counts including capacity, registrations, check-ins, and no-shows",Q7,F,Maps to FR-09
+N-06,Student,"See all club events in one place instead of scattered social media posts",Q1,F,
+N-07,Club leader,"Publish small or urgent events on the same day without waiting a week for approval",Q4,F,Conflicts with Administrator approval (C3)
+N-08,Organiser,"Promote the next waitlisted student when someone cancels",Q5,F,Should feature; see FQ2
+N-09,Organiser,"Fast door check-in during arrival bursts so queues do not build up",Q8,NF,Target: <= 500 ms per check-in
+N-10,Organiser,"Keep check-in working locally even if hall Wi-Fi drops",Q9,NF,See FQ3; local CLI storage
+N-11,Organiser,"Recover quickly after a crash without losing saved registrations or check-ins",Q11,NF,Target: 0 lost/corrupted records; restart <= 3 s
+N-12,Student,"First-time students can register quickly without needing help",Q10,NF,Target: <= 60 s using CLI --help
+N-13,Organiser,"Collect student ID, name, and email, and restrict attendee lists to organisers and club leaders",Q12,NF,Phone number excluded per Lab-03 privacy rules (C1)
+N-14,Club leader,"Delete or anonymise old attendance records after the academic year",Q12,NF,Retention: 12 months via data purge; see FQ4
+N-15,Club leader,"Exclude online payments, chat, and web/mobile UI from the first release",Q13,F,Deferred / out of scope for Release 1.0

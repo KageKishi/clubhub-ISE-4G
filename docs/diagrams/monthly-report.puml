@@ -1,0 +1,27 @@
+@startuml
+title Monthly report
+
+actor Administrator as Admin
+participant CLI
+participant ReportService as RepS
+participant EventRepository as ER
+participant RegistrationRepository as RR
+
+Admin -> CLI : report(month)
+CLI -> RepS : monthlyReport(yearMonth)
+RepS -> ER : findByMonth(yearMonth)
+ER --> RepS : vector<Event>
+
+opt no events this month
+  RepS --> CLI : MonthlyReport(empty)
+  CLI --> Admin : "No events held this month (attendance: n/a)"
+end
+
+loop for each event in month
+  RepS -> RR : findByEvent(eventId)
+  RR --> RepS : vector<Registration>
+end
+
+RepS --> CLI : MonthlyReport
+CLI --> Admin : Print per-club summary table
+@enduml

@@ -1,0 +1,36 @@
+@startuml
+title Register for an event
+
+actor Student as S
+participant CLI
+participant RegistrationService as RS
+participant EventRepository as ER
+participant RegistrationRepository as RR
+
+S -> CLI : register(studentId, eventId)
+CLI -> RS : registerStudent(studentId, eventId, now)
+
+RS -> ER : findById(eventId)
+ER --> RS : optional<Event>
+
+RS -> RR : findActive(studentId, eventId)
+RR --> RS : optional<Registration>
+
+RS -> RR : countActive(eventId)
+RR --> RS : int
+
+alt already registered
+  RS --> CLI : throw RegistrationError
+  CLI --> S : "You are already registered"
+else event is full
+  RS -> RR : save(waitlistedRegistration)
+  RR --> RS : void
+  RS --> CLI : Registration(Waitlisted)
+  CLI --> S : "Event full: added to waiting list"
+else else
+  RS -> RR : save(registration)
+  RR --> RS : void
+  RS --> CLI : Registration(Registered)
+  CLI --> S : "Registration confirmed"
+end
+@enduml

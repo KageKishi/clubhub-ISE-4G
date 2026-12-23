@@ -1,0 +1,1525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ITC Club Hub — Registration Prototype (v1.0 wireframe)</title>
+  <style>
+    :root {
+      --paper: #F6F8FB;
+      --grid-line: rgba(29, 78, 137, 0.055);
+      --vellum: #FFFFFF;
+      --ink: #16243E;
+      --slate: #4B5B73;
+      --cobalt: #1D4ED8;
+      --cobalt-soft: #EFF6FF;
+      --open-fg: #15803D;
+      --open-bg: #DCFCE7;
+      --warn-fg: #B45309;
+      --warn-bg: #FEF3C7;
+      --err-fg: #B91C1C;
+      --err-bg: #FEE2E2;
+      --ui-font: 'Space Grotesk', 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+      --mono-font: 'JetBrains Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+      --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+      --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px 16px 88px;
+      min-height: 100vh;
+      font-family: var(--ui-font);
+      font-size: 15px;
+      line-height: 1.5;
+      color: var(--ink);
+      background-color: var(--paper);
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 24px 24px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .mono {
+      font-family: var(--mono-font);
+      font-variant-numeric: tabular-nums;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--cobalt);
+      outline-offset: 2px;
+    }
+
+    .sheet {
+      max-width: 460px;
+      margin: 0 auto;
+      background: var(--vellum);
+      border: 1.5px solid var(--ink);
+      border-radius: 4px;
+      box-shadow: 4px 4px 0 rgba(22, 36, 62, 0.12);
+      overflow-x: hidden;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      border-bottom: 1.5px solid var(--ink);
+      background: var(--paper);
+      border-radius: 3px 3px 0 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .stamp-tag {
+      display: inline-block;
+      padding: 2px 6px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--slate);
+      border: 1px dashed var(--slate);
+      border-radius: 2px;
+      white-space: nowrap;
+    }
+
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      background: var(--vellum);
+      border: 1.5px solid var(--ink);
+      border-radius: 3px;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: transform 160ms var(--ease-out), opacity 160ms ease;
+    }
+
+    .nav-link:active {
+      transform: scale(0.97);
+    }
+
+    #reg-count {
+      display: inline-block;
+    }
+
+    .content {
+      padding: 20px 18px 24px;
+    }
+
+    /* Directional route transitions */
+    .screen-forward {
+      animation: screenForward 220ms var(--ease-out) both;
+    }
+
+    .screen-back {
+      animation: screenBack 220ms var(--ease-out) both;
+    }
+
+    .screen-swap {
+      animation: screenSwap 200ms var(--ease-out) both;
+    }
+
+    @keyframes screenForward {
+      from {
+        opacity: 0;
+        transform: translateX(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes screenBack {
+      from {
+        opacity: 0;
+        transform: translateX(-14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes screenSwap {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Non-uniform list stagger */
+    .stagger-item {
+      animation: itemIn 260ms var(--ease-out) both;
+    }
+
+    .stagger-item:nth-child(1) { animation-delay: 0ms; }
+    .stagger-item:nth-child(2) { animation-delay: 45ms; }
+    .stagger-item:nth-child(3) { animation-delay: 85ms; }
+    .stagger-item:nth-child(4) { animation-delay: 115ms; }
+    .stagger-item:nth-child(n+5) { animation-delay: 140ms; }
+
+    @keyframes itemIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Confirmation stamp & SVG reveal */
+    .stamp-in {
+      animation: stampIn 240ms var(--ease-out) both;
+    }
+
+    @keyframes stampIn {
+      from {
+        opacity: 0;
+        transform: scale(1.08);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .icon-reveal {
+      animation: iconReveal 280ms var(--ease-in-out) 80ms both;
+    }
+
+    @keyframes iconReveal {
+      from {
+        clip-path: inset(0 100% 0 0);
+      }
+      to {
+        clip-path: inset(0 0 0 0);
+      }
+    }
+
+    .receipt-in {
+      animation: receiptIn 220ms var(--ease-out) 60ms both;
+    }
+
+    @keyframes receiptIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Interruptible transition-driven status toast */
+    .status-toast {
+      padding: 10px 12px;
+      margin-bottom: 16px;
+      border: 1.5px solid var(--ink);
+      border-radius: 3px;
+      font-size: 13px;
+      line-height: 1.45;
+      opacity: 0;
+      transform: translateY(-6px);
+      pointer-events: none;
+      transition: opacity 220ms ease, transform 220ms var(--ease-out);
+    }
+
+    .status-toast[data-visible="true"] {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .banner {
+      padding: 10px 12px;
+      margin-bottom: 16px;
+      border: 1.5px solid var(--ink);
+      border-radius: 3px;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .banner-ok {
+      background: var(--open-bg);
+      color: var(--open-fg);
+      border-color: var(--open-fg);
+    }
+
+    .banner-warn {
+      background: var(--warn-bg);
+      color: var(--warn-fg);
+      border-color: var(--warn-fg);
+    }
+
+    .banner-err {
+      background: var(--err-bg);
+      color: var(--err-fg);
+      border-color: var(--err-fg);
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-bottom: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--cobalt);
+      text-decoration: none;
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: 22px;
+      line-height: 1.25;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    .lead {
+      margin: 0 0 18px;
+      font-size: 14px;
+      color: var(--slate);
+    }
+
+    .event-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-top: 1.5px solid var(--ink);
+    }
+
+    .event-row {
+      border-bottom: 1.5px solid var(--ink);
+    }
+
+    .event-row-link {
+      display: block;
+      padding: 14px 4px;
+      color: inherit;
+      text-decoration: none;
+      transition: transform 160ms var(--ease-out), opacity 160ms ease;
+    }
+
+    .event-row-link:active {
+      transform: scale(0.99);
+    }
+
+    .row-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 4px;
+    }
+
+    .event-title {
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 7px;
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: 2px;
+      border: 1px solid currentColor;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .badge-open {
+      color: var(--open-fg);
+      background: var(--open-bg);
+    }
+
+    .badge-full {
+      color: var(--warn-fg);
+      background: var(--warn-bg);
+    }
+
+    .badge-ended {
+      color: var(--err-fg);
+      background: var(--err-bg);
+    }
+
+    .meta-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      font-size: 13px;
+      color: var(--slate);
+    }
+
+    .detail-box {
+      padding: 14px;
+      margin: 14px 0 18px;
+      background: var(--paper);
+      border: 1.5px solid var(--ink);
+      border-radius: 3px;
+    }
+
+    .detail-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 5px 0;
+      font-size: 14px;
+      border-bottom: 1px dashed rgba(22, 36, 62, 0.2);
+    }
+
+    .detail-row:last-child {
+      border-bottom: none;
+    }
+
+    .detail-label {
+      color: var(--slate);
+    }
+
+    .detail-val {
+      font-weight: 600;
+      text-align: right;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"] {
+      width: 100%;
+      padding: 10px 11px;
+      font-family: var(--ui-font);
+      font-size: 15px;
+      color: var(--ink);
+      background: var(--vellum);
+      border: 1.5px solid var(--ink);
+      border-radius: 3px;
+    }
+
+    input::placeholder {
+      color: #8291A6;
+    }
+
+    .helper {
+      margin-top: 4px;
+      font-size: 12px;
+      color: var(--slate);
+    }
+
+    .field-error {
+      margin-top: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--err-fg);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 16px;
+      font-family: var(--ui-font);
+      font-size: 14px;
+      font-weight: 700;
+      border-radius: 3px;
+      border: 1.5px solid var(--ink);
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 160ms var(--ease-out), opacity 160ms ease;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: var(--cobalt);
+      color: #FFFFFF;
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+
+    .btn-secondary {
+      background: var(--vellum);
+      color: var(--ink);
+    }
+
+    .btn-danger {
+      background: var(--err-bg);
+      color: var(--err-fg);
+      border-color: var(--err-fg);
+      box-shadow: 2px 2px 0 var(--err-fg);
+    }
+
+    .btn-muted {
+      background: var(--paper);
+      color: var(--slate);
+      border-color: var(--slate);
+    }
+
+    .reg-card {
+      padding: 14px;
+      margin-bottom: 12px;
+      border: 1.5px solid var(--ink);
+      border-radius: 3px;
+      background: var(--vellum);
+    }
+
+    .reg-card-muted {
+      background: var(--paper);
+      border-style: dashed;
+      border-color: var(--slate);
+    }
+
+    .wireframe-note {
+      padding: 10px 12px;
+      margin: 14px 0;
+      border: 1px dashed var(--slate);
+      border-radius: 3px;
+      background: var(--paper);
+      font-size: 13px;
+      color: var(--slate);
+    }
+
+    .outer-footer {
+      max-width: 460px;
+      margin: 14px auto 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--slate);
+    }
+
+    .footer-btn {
+      background: none;
+      border: none;
+      padding: 2px 4px;
+      font-family: var(--ui-font);
+      font-size: 12px;
+      color: var(--slate);
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    .observer-drawer {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 40;
+      background: var(--ink);
+      color: #FFFFFF;
+      border-top: 2px solid var(--cobalt);
+      padding: 12px 16px;
+      transform: translateY(100%);
+      opacity: 0;
+      visibility: hidden;
+      transition:
+        transform 420ms var(--ease-drawer),
+        opacity 220ms ease,
+        visibility 420ms linear;
+    }
+
+    .observer-drawer.is-open {
+      transform: translateY(0);
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .observer-drawer.is-instant {
+      transition-duration: 0ms;
+    }
+
+    .observer-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+    }
+
+    .observer-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .obs-select {
+      padding: 5px 8px;
+      font-family: var(--ui-font);
+      font-size: 12px;
+      color: var(--ink);
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 3px;
+    }
+
+    .obs-btn {
+      padding: 5px 10px;
+      font-family: var(--ui-font);
+      font-size: 12px;
+      font-weight: 600;
+      color: #FFFFFF;
+      background: var(--cobalt);
+      border: 1px solid #93C5FD;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: transform 160ms var(--ease-out);
+    }
+
+    .obs-btn:active {
+      transform: scale(0.97);
+    }
+
+    .obs-btn-ghost {
+      background: transparent;
+      border-color: #94A3B8;
+    }
+
+    .obs-laps {
+      width: 100%;
+      font-size: 12px;
+      color: #CBD5E1;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      padding-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      align-items: center;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .nav-link:hover {
+        background: var(--cobalt-soft);
+      }
+      .event-row-link:hover {
+        background: var(--paper);
+        transform: translateX(2px);
+      }
+      .btn:hover {
+        opacity: 0.94;
+      }
+      .back-link:hover {
+        text-decoration: underline;
+      }
+    }
+
+    @keyframes reducedFade {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .screen-forward,
+      .screen-back,
+      .screen-swap,
+      .stagger-item,
+      .stamp-in,
+      .receipt-in {
+        animation-name: reducedFade;
+        animation-delay: 0ms;
+        animation-duration: 160ms;
+      }
+      .icon-reveal {
+        animation: none;
+        clip-path: inset(0 0 0 0);
+      }
+      .observer-drawer {
+        transform: translateY(0);
+        transition: opacity 160ms ease, visibility 160ms linear;
+      }
+      .observer-drawer:not(.is-open) {
+        opacity: 0;
+        visibility: hidden;
+      }
+      .status-toast {
+        transform: none;
+      }
+      .btn:active,
+      .nav-link:active,
+      .obs-btn:active,
+      .event-row-link:active,
+      .event-row-link:hover {
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="sheet" aria-label="ITC Club Hub registration prototype">
+    <header class="topbar">
+      <div class="brand">
+        <a href="#events" class="brand-title">ITC Club Hub</a>
+        <span class="stamp-tag">v1.0 wireframe</span>
+      </div>
+      <a href="#my-registrations" class="nav-link" id="nav-my-regs">
+        My registrations (<span class="mono" id="reg-count">2</span>)
+      </a>
+    </header>
+    <div class="content">
+      <div id="status-toast" class="status-toast" data-visible="false" role="status" hidden></div>
+      <div id="app" tabindex="-1"></div>
+    </div>
+  </main>
+
+  <footer class="outer-footer">
+    <span>Lab-05 usability test prototype (offline)</span>
+    <div>
+      <button type="button" class="footer-btn" id="footer-reset-btn">Reset session</button>
+      <button type="button" class="footer-btn" id="footer-obs-btn" title="Shortcut: Shift+O">Observer</button>
+    </div>
+  </footer>
+
+  <aside class="observer-drawer" id="observer-drawer" aria-hidden="true" aria-label="Observer stopwatch and session controls">
+    <div class="observer-inner">
+      <div>
+        <strong>Observer</strong>
+        <span class="mono" style="margin-left:8px; color:#93C5FD;">Clock: Wed 14 Oct 09:00</span>
+        <span class="mono" style="margin-left:10px;" id="obs-route">#events</span>
+      </div>
+      <div class="observer-controls">
+        <select id="obs-task" class="obs-select" aria-label="Select task">
+          <option value="Task 1: Register">Task 1: Register</option>
+          <option value="Task 2: Full event">Task 2: Full event</option>
+          <option value="Task 3: Cancel">Task 3: Cancel</option>
+        </select>
+        <span class="mono" id="obs-timer" style="min-width:56px; text-align:right; font-weight:700;">0.0s</span>
+        <button type="button" class="obs-btn" id="obs-start-btn">Start</button>
+        <button type="button" class="obs-btn obs-btn-ghost" id="obs-stop-btn">Stop</button>
+        <button type="button" class="obs-btn obs-btn-ghost" id="obs-reset-timer-btn">Reset timer</button>
+        <button type="button" class="obs-btn obs-btn-ghost" id="obs-reset-session-btn">Reset session</button>
+        <button type="button" class="obs-btn obs-btn-ghost" id="obs-close-btn">Hide</button>
+      </div>
+      <div class="obs-laps" id="obs-laps">
+        <span>No task timings recorded yet.</span>
+      </div>
+    </div>
+  </aside>
+
+  <script>
+    (function () {
+      "use strict";
+
+      function createInitialState() {
+        return {
+          events: [
+            {
+              id: "e01",
+              title: "Robotics & Arduino 101",
+              club: "Robotics Club",
+              dateLabel: "Thu 15 Oct, 17:00",
+              location: "Room F-201",
+              capacity: 30,
+              registered: 27,
+              waitlistCount: 0,
+              hoursUntilStart: 32,
+              isPast: false,
+              description: "Hands-on microcontroller wiring session. Bring your laptop; boards are provided in sets."
+            },
+            {
+              id: "e02",
+              title: "GIC Hackathon Kickoff",
+              club: "GIC Hackathon Society",
+              dateLabel: "Sat 17 Oct, 09:00",
+              location: "Hall A",
+              capacity: 40,
+              registered: 40,
+              waitlistCount: 4,
+              hoursUntilStart: 72,
+              isPast: false,
+              description: "Team formation, problem briefs, and API orientation for the annual department hackathon."
+            },
+            {
+              id: "e03",
+              title: "Campus Photography Walk",
+              club: "Visual Arts Club",
+              dateLabel: "Tue 20 Oct, 16:00",
+              location: "Main Gate",
+              capacity: 25,
+              registered: 13,
+              waitlistCount: 0,
+              hoursUntilStart: 151,
+              isPast: false,
+              description: "Golden-hour framing practice around the ITC courtyard. Any camera or phone works."
+            },
+            {
+              id: "e04",
+              title: "Intro to Git & Linux",
+              club: "Open Source Club",
+              dateLabel: "Mon 05 Oct, 14:00",
+              location: "Lab GIC-302",
+              capacity: 35,
+              registered: 35,
+              waitlistCount: 0,
+              hoursUntilStart: -211,
+              isPast: true,
+              description: "Terminal essentials, branching, and pull requests for first-year students."
+            }
+          ],
+          registrations: [
+            {
+              eventId: "e05",
+              title: "Debate Club Open Workshop",
+              club: "Debate & English Club",
+              dateLabel: "Fri 16 Oct, 15:00",
+              location: "Room B-104",
+              hoursUntilStart: 54,
+              status: "Registered",
+              refCode: "REG-E05-14",
+              student: {
+                studentId: "e20220418",
+                name: "Test Participant",
+                email: "participant@itc.edu.kh",
+                phone: ""
+              }
+            },
+            {
+              eventId: "e06",
+              title: "3D Printing Safety Briefing",
+              club: "Maker Lab Club",
+              dateLabel: "Wed 14 Oct, 18:00",
+              location: "FabLab 102",
+              hoursUntilStart: 9,
+              status: "Registered",
+              refCode: "REG-E06-08",
+              student: {
+                studentId: "e20220418",
+                name: "Test Participant",
+                email: "participant@itc.edu.kh",
+                phone: ""
+              }
+            }
+          ],
+          banner: null,
+          formDraft: {
+            studentId: "",
+            name: "",
+            email: "",
+            phone: ""
+          },
+          formErrors: {}
+        };
+      }
+
+      var state = createInitialState();
+      var appEl = document.getElementById("app");
+      var toastEl = document.getElementById("status-toast");
+      var regCountEl = document.getElementById("reg-count");
+      var obsRouteEl = document.getElementById("obs-route");
+
+      var lastRoute = null;
+      var lastDepth = 0;
+      var lastActiveCount = 2;
+
+      function prefersReducedMotion() {
+        return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+      }
+
+      function nudgeElement(el) {
+        if (!el || prefersReducedMotion() || typeof el.animate !== "function") return;
+        el.animate(
+          [
+            { transform: "translateX(0)" },
+            { transform: "translateX(-4px)" },
+            { transform: "translateX(4px)" },
+            { transform: "translateX(-2px)" },
+            { transform: "translateX(0)" }
+          ],
+          { duration: 240, easing: "cubic-bezier(0.23, 1, 0.32, 1)" }
+        );
+      }
+
+      function pulseCounter() {
+        if (prefersReducedMotion() || typeof regCountEl.animate !== "function") return;
+        regCountEl.animate(
+          [
+            { transform: "scale(1)" },
+            { transform: "scale(1.18)" },
+            { transform: "scale(1)" }
+          ],
+          { duration: 240, easing: "cubic-bezier(0.23, 1, 0.32, 1)" }
+        );
+      }
+
+      function esc(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function findEvent(id) {
+        return state.events.find(function (e) { return e.id === id; }) || null;
+      }
+
+      function findRegistration(eventId) {
+        return state.registrations.find(function (r) {
+          return r.eventId === eventId && (r.status === "Registered" || r.status === "Waitlisted");
+        }) || null;
+      }
+
+      function findAnyRegistration(eventId) {
+        return state.registrations.find(function (r) { return r.eventId === eventId; }) || null;
+      }
+
+      function activeRegistrationCount() {
+        return state.registrations.filter(function (r) {
+          return r.status === "Registered" || r.status === "Waitlisted";
+        }).length;
+      }
+
+      function setBanner(kind, message) {
+        state.banner = { kind: kind, message: message };
+        var cls = "status-toast banner-ok";
+        if (kind === "warn") cls = "status-toast banner-warn";
+        if (kind === "err") cls = "status-toast banner-err";
+        toastEl.className = cls;
+        toastEl.textContent = message;
+        toastEl.hidden = false;
+        toastEl.setAttribute("data-visible", "false");
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () {
+            if (state.banner) {
+              toastEl.setAttribute("data-visible", "true");
+            }
+          });
+        });
+      }
+
+      function clearBanner() {
+        state.banner = null;
+        toastEl.setAttribute("data-visible", "false");
+        toastEl.hidden = true;
+        toastEl.textContent = "";
+      }
+
+      function getRouteDepth(route) {
+        if (route === "#events" || route === "#my-registrations") return 0;
+        if (route.indexOf("#event-") === 0 || route.indexOf("#cancel-") === 0) return 1;
+        if (route.indexOf("#confirm-") === 0) return 2;
+        return 0;
+      }
+
+      function getScreenAnimClass(route, skipEntrance) {
+        if (skipEntrance) return "";
+        if (lastRoute === null) return "";
+        var nextDepth = getRouteDepth(route);
+        if (nextDepth > lastDepth) return "screen-forward";
+        if (nextDepth < lastDepth) return "screen-back";
+        return "screen-swap";
+      }
+
+      function renderEventsScreen(animClass, skipEntrance) {
+        var staggerCls = skipEntrance ? "" : " stagger-item";
+        var rows = state.events.map(function (ev) {
+          var remaining = Math.max(0, ev.capacity - ev.registered);
+          var badgeHtml = "";
+          var seatsText = "";
+
+          if (ev.isPast) {
+            badgeHtml = '<span class="badge badge-ended">Ended</span>';
+            seatsText = '<span class="mono">' + ev.registered + '/' + ev.capacity + ' attended</span>';
+          } else if (remaining === 0) {
+            badgeHtml = '<span class="badge badge-full">Full</span>';
+            seatsText = '<span class="mono">0 seats left</span>';
+          } else {
+            badgeHtml = '<span class="badge badge-open">Open</span>';
+            seatsText = '<span class="mono">' + remaining + ' seats left</span>';
+          }
+
+          return (
+            '<li class="event-row' + staggerCls + '">' +
+              '<a class="event-row-link" href="#event-' + esc(ev.id) + '">' +
+                '<div class="row-top">' +
+                  '<span class="event-title">' + esc(ev.title) + '</span>' +
+                  badgeHtml +
+                '</div>' +
+                '<div class="meta-grid">' +
+                  '<span>' + esc(ev.club) + '</span>' +
+                  '<span class="mono">' + esc(ev.dateLabel) + '</span>' +
+                  '<span>' + esc(ev.location) + '</span>' +
+                  seatsText +
+                '</div>' +
+              '</a>' +
+            '</li>'
+          );
+        }).join("");
+
+        return (
+          '<section class="' + animClass + '" aria-labelledby="events-heading">' +
+            '<h1 id="events-heading">Upcoming events</h1>' +
+            '<p class="lead">Select a club event to view details or register.</p>' +
+            '<ul class="event-list">' + rows + '</ul>' +
+          '</section>'
+        );
+      }
+
+      function renderStudentForm(submitLabel, eventId) {
+        var d = state.formDraft;
+        var err = state.formErrors || {};
+        return (
+          '<form id="reg-form" data-event-id="' + esc(eventId) + '" novalidate>' +
+            '<div class="field">' +
+              '<label for="f-student-id">Student ID</label>' +
+              '<input id="f-student-id" name="studentId" type="text" required placeholder="e.g. e20220418" value="' + esc(d.studentId) + '">' +
+              (err.studentId ? '<div class="field-error">' + esc(err.studentId) + '</div>' : '') +
+            '</div>' +
+            '<div class="field">' +
+              '<label for="f-name">Full name</label>' +
+              '<input id="f-name" name="name" type="text" required placeholder="e.g. Sok Dara" value="' + esc(d.name) + '">' +
+              (err.name ? '<div class="field-error">' + esc(err.name) + '</div>' : '') +
+            '</div>' +
+            '<div class="field">' +
+              '<label for="f-email">ITC email</label>' +
+              '<input id="f-email" name="email" type="email" required placeholder="e.g. dara.sok@itc.edu.kh" value="' + esc(d.email) + '">' +
+              (err.email ? '<div class="field-error">' + esc(err.email) + '</div>' : '') +
+            '</div>' +
+            '<div class="field">' +
+              '<label for="f-phone">Phone number (optional)</label>' +
+              '<input id="f-phone" name="phone" type="tel" placeholder="e.g. 012 345 678" value="' + esc(d.phone) + '">' +
+              '<div class="helper">Optional. Leave blank if you prefer email updates only.</div>' +
+            '</div>' +
+            '<div class="actions">' +
+              '<button type="submit" class="btn btn-primary">' + esc(submitLabel) + '</button>' +
+              '<a href="#events" class="btn btn-secondary">Back to events</a>' +
+            '</div>' +
+          '</form>'
+        );
+      }
+
+      function renderEventDetailScreen(eventId, animClass) {
+        var ev = findEvent(eventId);
+        if (!ev) {
+          return (
+            '<section class="' + animClass + '">' +
+              '<a href="#events" class="back-link">Back to events</a>' +
+              '<h1>Event not found</h1>' +
+              '<p class="lead">This event link is not in the current schedule.</p>' +
+            '</section>'
+          );
+        }
+
+        var remaining = Math.max(0, ev.capacity - ev.registered);
+        var existing = findRegistration(ev.id);
+        var statusLine = ev.isPast
+          ? "Ended (registration closed)"
+          : (remaining === 0 ? "Full (" + ev.registered + " / " + ev.capacity + " seats taken)" : remaining + " of " + ev.capacity + " seats left");
+
+        var bodyHtml = "";
+        if (ev.isPast) {
+          bodyHtml = (
+            '<div class="banner banner-err">This event has already ended. Registration is closed.</div>' +
+            '<div class="actions"><a href="#events" class="btn btn-secondary">Back to events</a></div>'
+          );
+        } else if (existing) {
+          var existingMsg = existing.status === "Waitlisted"
+            ? "You are already on the waiting list for this event (" + existing.refCode + ")."
+            : "You are already registered for this event (" + existing.refCode + ").";
+          bodyHtml = (
+            '<div class="banner banner-warn">' + esc(existingMsg) + '</div>' +
+            '<div class="actions">' +
+              '<a href="#my-registrations" class="btn btn-primary">Go to My registrations</a>' +
+              '<a href="#events" class="btn btn-secondary">Back to events</a>' +
+            '</div>'
+          );
+        } else if (remaining === 0) {
+          bodyHtml = (
+            '<div class="banner banner-warn">' +
+              'Event full (<span class="mono">' + ev.registered + '/' + ev.capacity + '</span> seats taken). ' +
+              'There are currently <span class="mono">' + ev.waitlistCount + '</span> students on the waiting list.' +
+            '</div>' +
+            renderStudentForm("Join waiting list", ev.id)
+          );
+        } else {
+          bodyHtml = renderStudentForm("Register for event", ev.id);
+        }
+
+        return (
+          '<section class="' + animClass + '" aria-labelledby="detail-heading">' +
+            '<a href="#events" class="back-link">Back to events</a>' +
+            '<h1 id="detail-heading">' + esc(ev.title) + '</h1>' +
+            '<p class="lead">' + esc(ev.description) + '</p>' +
+            '<div class="detail-box">' +
+              '<div class="detail-row"><span class="detail-label">Club</span><span class="detail-val">' + esc(ev.club) + '</span></div>' +
+              '<div class="detail-row"><span class="detail-label">Date &amp; time</span><span class="detail-val mono">' + esc(ev.dateLabel) + '</span></div>' +
+              '<div class="detail-row"><span class="detail-label">Location</span><span class="detail-val">' + esc(ev.location) + '</span></div>' +
+              '<div class="detail-row"><span class="detail-label">Availability</span><span class="detail-val mono">' + esc(statusLine) + '</span></div>' +
+            '</div>' +
+            bodyHtml +
+          '</section>'
+        );
+      }
+
+      function renderConfirmScreen(eventId, animClass) {
+        var reg = findAnyRegistration(eventId);
+        if (!reg) {
+          return (
+            '<section class="' + animClass + '">' +
+              '<a href="#events" class="back-link">Back to events</a>' +
+              '<h1>No confirmation found</h1>' +
+              '<p class="lead">Select an event from the list to register.</p>' +
+            '</section>'
+          );
+        }
+
+        var isWaitlist = reg.status === "Waitlisted";
+        var heading = isWaitlist ? "Waitlisted" : "Registered";
+        var badgeCls = isWaitlist ? "badge-full" : "badge-open";
+        var summaryMsg = isWaitlist
+          ? "Your name is on the waiting list. You will be notified by email if a seat opens."
+          : "Your seat is confirmed. Show your student ID at the door for check-in.";
+
+        var iconSvg = isWaitlist
+          ? '<svg class="icon-reveal" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.8"/><path d="M8 4.8V8.3L10.4 9.7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+          : '<svg class="icon-reveal" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8.4L6.4 11.6L12.8 4.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+        return (
+          '<section class="' + animClass + '" aria-labelledby="confirm-heading">' +
+            '<span class="badge ' + badgeCls + ' stamp-in" style="margin-bottom:10px;">' + iconSvg + esc(heading) + '</span>' +
+            '<h1 id="confirm-heading">' + esc(reg.title) + '</h1>' +
+            '<p class="lead">' + esc(summaryMsg) + '</p>' +
+            '<div class="detail-box receipt-in">' +
+              '<div class="detail-row"><span class="detail-label">Reference</span><span class="detail-val mono">' + esc(reg.refCode) + '</span></div>' +
+              '<div class="detail-row"><span class="detail-label">Date &amp; time</span><span class="detail-val mono">' + esc(reg.dateLabel) + '</span></div>' +
+              '<div class="detail-row"><span class="detail-label">Location</span><span class="detail-val">' + esc(reg.location) + '</span></div>' +
+              '<div class="detail-row"><span class="detail-label">Student ID</span><span class="detail-val mono">' + esc(reg.student.studentId) + '</span></div>' +
+              '<div class="detail-row"><span class="detail-label">Name</span><span class="detail-val">' + esc(reg.student.name) + '</span></div>' +
+              '<div class="detail-row"><span class="detail-label">Email</span><span class="detail-val">' + esc(reg.student.email) + '</span></div>' +
+            '</div>' +
+            '<div class="actions">' +
+              '<a href="#my-registrations" class="btn btn-primary">View My registrations</a>' +
+              '<a href="#events" class="btn btn-secondary">Back to events</a>' +
+            '</div>' +
+          '</section>'
+        );
+      }
+
+      function renderMyRegistrationsScreen(animClass, skipEntrance) {
+        var staggerCls = skipEntrance ? "" : " stagger-item";
+        var active = state.registrations.filter(function (r) {
+          return r.status === "Registered" || r.status === "Waitlisted";
+        });
+        var cancelled = state.registrations.filter(function (r) {
+          return r.status === "Cancelled";
+        });
+
+        var activeHtml = active.length === 0
+          ? '<div class="wireframe-note">You have no active registrations or waiting list entries. Browse upcoming events to sign up.</div>'
+          : active.map(function (reg) {
+              var badgeCls = reg.status === "Waitlisted" ? "badge-full" : "badge-open";
+              var canCancel = reg.hoursUntilStart >= 24;
+              var actionHtml = "";
+
+              if (reg.status === "Waitlisted") {
+                actionHtml = '<a href="#cancel-' + esc(reg.eventId) + '" class="btn btn-secondary">Leave waiting list</a>';
+              } else if (canCancel) {
+                actionHtml = '<a href="#cancel-' + esc(reg.eventId) + '" class="btn btn-secondary">Cancel registration</a>';
+              } else {
+                actionHtml = '<button type="button" class="btn btn-muted" data-locked-cancel="' + esc(reg.eventId) + '">Cancel registration</button>';
+              }
+
+              return (
+                '<article class="reg-card' + staggerCls + '">' +
+                  '<div class="row-top">' +
+                    '<span class="event-title">' + esc(reg.title) + '</span>' +
+                    '<span class="badge ' + badgeCls + '">' + esc(reg.status) + '</span>' +
+                  '</div>' +
+                  '<div class="meta-grid" style="margin-bottom:12px;">' +
+                    '<span>' + esc(reg.club) + '</span>' +
+                    '<span class="mono">' + esc(reg.dateLabel) + '</span>' +
+                    '<span>' + esc(reg.location) + '</span>' +
+                    '<span class="mono">' + esc(reg.refCode) + '</span>' +
+                  '</div>' +
+                  actionHtml +
+                '</article>'
+              );
+            }).join("");
+
+        var cancelledHtml = "";
+        if (cancelled.length > 0) {
+          cancelledHtml = (
+            '<h2 style="font-size:15px; margin:20px 0 8px; color:var(--slate);">Cancelled</h2>' +
+            cancelled.map(function (reg) {
+              return (
+                '<article class="reg-card reg-card-muted' + staggerCls + '">' +
+                  '<div class="row-top">' +
+                    '<span class="event-title">' + esc(reg.title) + '</span>' +
+                    '<span class="badge badge-ended">Cancelled</span>' +
+                  '</div>' +
+                  '<div class="meta-grid">' +
+                    '<span class="mono">' + esc(reg.dateLabel) + '</span>' +
+                    '<span class="mono">' + esc(reg.refCode) + '</span>' +
+                  '</div>' +
+                '</article>'
+              );
+            }).join("")
+          );
+        }
+
+        return (
+          '<section class="' + animClass + '" aria-labelledby="my-regs-heading">' +
+            '<a href="#events" class="back-link">Back to events</a>' +
+            '<h1 id="my-regs-heading">My registrations</h1>' +
+            '<p class="lead">Registrations can be cancelled up to 24 hours before an event starts.</p>' +
+            activeHtml +
+            cancelledHtml +
+          '</section>'
+        );
+      }
+
+      function renderCancelScreen(eventId, animClass) {
+        var reg = findRegistration(eventId);
+        if (!reg) {
+          return (
+            '<section class="' + animClass + '">' +
+              '<a href="#my-registrations" class="back-link">Back to My registrations</a>' +
+              '<h1>Registration not active</h1>' +
+              '<p class="lead">This registration is already cancelled or could not be found.</p>' +
+            '</section>'
+          );
+        }
+
+        if (reg.status === "Registered" && reg.hoursUntilStart < 24) {
+          return (
+            '<section class="' + animClass + '">' +
+              '<a href="#my-registrations" class="back-link">Back to My registrations</a>' +
+              '<div class="banner banner-err">Cancellation closed. This event starts in ' + esc(reg.hoursUntilStart) + ' hours, inside the 24-hour cutoff.</div>' +
+              '<h1>' + esc(reg.title) + '</h1>' +
+              '<div class="actions"><a href="#my-registrations" class="btn btn-secondary">Back to My registrations</a></div>' +
+            '</section>'
+          );
+        }
+
+        var isWaitlist = reg.status === "Waitlisted";
+        var heading = isWaitlist ? "Leave waiting list?" : "Cancel registration?";
+        var note = isWaitlist
+          ? "Leaving removes your place in the waiting list queue for this event."
+          : "Cancelling frees your seat for another student.";
+        var confirmLabel = isWaitlist ? "Confirm leave waiting list" : "Confirm cancellation";
+
+        return (
+          '<section class="' + animClass + '" aria-labelledby="cancel-heading">' +
+            '<a href="#my-registrations" class="back-link">Back to My registrations</a>' +
+            '<h1 id="cancel-heading">' + esc(heading) + '</h1>' +
+            '<p class="lead">' + esc(note) + '</p>' +
+            '<div class="detail-box">' +
+              '<div class="detail-row"><span class="detail-label">Event</span><span class="detail-val">' + esc(reg.title) + '</span></div>' +
+              '<div class="detail-row"><span class="detail-label">Date &amp; time</span><span class="detail-val mono">' + esc(reg.dateLabel) + '</span></div>' +
+              '<div class="detail-row"><span class="detail-label">Location</span><span class="detail-val">' + esc(reg.location) + '</span></div>' +
+              '<div class="detail-row"><span class="detail-label">Reference</span><span class="detail-val mono">' + esc(reg.refCode) + '</span></div>' +
+            '</div>' +
+            '<div class="actions">' +
+              '<button type="button" class="btn btn-danger" id="confirm-cancel-btn" data-event-id="' + esc(reg.eventId) + '">' + esc(confirmLabel) + '</button>' +
+              '<a href="#my-registrations" class="btn btn-secondary">Keep registration</a>' +
+            '</div>' +
+          '</section>'
+        );
+      }
+
+      function getRoute() {
+        var raw = window.location.hash || "#events";
+        if (raw === "#" || raw === "") return "#events";
+        return raw;
+      }
+
+      function render() {
+        var route = getRoute();
+        var skipEntrance = (route === lastRoute);
+        var animClass = getScreenAnimClass(route, skipEntrance);
+
+        var nextCount = activeRegistrationCount();
+        regCountEl.textContent = String(nextCount);
+        if (nextCount !== lastActiveCount) {
+          pulseCounter();
+          lastActiveCount = nextCount;
+        }
+        obsRouteEl.textContent = route;
+
+        var html = "";
+        if (route === "#events") {
+          html = renderEventsScreen(animClass, skipEntrance);
+        } else if (route.indexOf("#event-") === 0) {
+          html = renderEventDetailScreen(route.slice(7), animClass);
+        } else if (route.indexOf("#confirm-") === 0) {
+          html = renderConfirmScreen(route.slice(9), animClass);
+        } else if (route === "#my-registrations") {
+          html = renderMyRegistrationsScreen(animClass, skipEntrance);
+        } else if (route.indexOf("#cancel-") === 0) {
+          html = renderCancelScreen(route.slice(8), animClass);
+        } else {
+          html = renderEventsScreen(animClass, skipEntrance);
+        }
+
+        appEl.innerHTML = html;
+        lastRoute = route;
+        lastDepth = getRouteDepth(route);
+        bindRouteHandlers();
+      }
+
+      function bindRouteHandlers() {
+        var form = document.getElementById("reg-form");
+        if (form) {
+          form.addEventListener("submit", function (e) {
+            e.preventDefault();
+            var eventId = form.getAttribute("data-event-id");
+            var ev = findEvent(eventId);
+            if (!ev) return;
+
+            var studentId = document.getElementById("f-student-id").value.trim();
+            var name = document.getElementById("f-name").value.trim();
+            var email = document.getElementById("f-email").value.trim();
+            var phone = document.getElementById("f-phone").value.trim();
+
+            state.formDraft = { studentId: studentId, name: name, email: email, phone: phone };
+            var errors = {};
+            if (!studentId) errors.studentId = "Enter your student ID.";
+            if (!name) errors.name = "Enter your full name.";
+            if (!email || email.indexOf("@") === -1 || email.indexOf(".") === -1) {
+              errors.email = "Enter a valid ITC email address.";
+            }
+
+            if (Object.keys(errors).length > 0) {
+              state.formErrors = errors;
+              render();
+              nudgeElement(document.getElementById("reg-form"));
+              return;
+            }
+
+            state.formErrors = {};
+            clearBanner();
+
+            var remaining = Math.max(0, ev.capacity - ev.registered);
+            var isWaitlist = remaining === 0;
+            var status = isWaitlist ? "Waitlisted" : "Registered";
+            var refCode = isWaitlist
+              ? "WL-" + ev.id.toUpperCase() + "-0" + (ev.waitlistCount + 1)
+              : "REG-" + ev.id.toUpperCase() + "-" + (ev.registered + 1);
+
+            if (isWaitlist) {
+              ev.waitlistCount += 1;
+            } else {
+              ev.registered += 1;
+            }
+
+            state.registrations = state.registrations.filter(function (r) { return r.eventId !== ev.id; });
+            state.registrations.unshift({
+              eventId: ev.id,
+              title: ev.title,
+              club: ev.club,
+              dateLabel: ev.dateLabel,
+              location: ev.location,
+              hoursUntilStart: ev.hoursUntilStart,
+              status: status,
+              refCode: refCode,
+              student: { studentId: studentId, name: name, email: email, phone: phone }
+            });
+
+            window.location.hash = "#confirm-" + ev.id;
+          });
+        }
+
+        var lockedButtons = appEl.querySelectorAll("[data-locked-cancel]");
+        lockedButtons.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var eventId = btn.getAttribute("data-locked-cancel");
+            var reg = findRegistration(eventId);
+            if (!reg) return;
+            setBanner("err", "Cancellation closed. \"" + reg.title + "\" starts in " + reg.hoursUntilStart + " hours, inside the 24-hour cutoff.");
+            nudgeElement(btn);
+          });
+        });
+
+        var confirmCancelBtn = document.getElementById("confirm-cancel-btn");
+        if (confirmCancelBtn) {
+          confirmCancelBtn.addEventListener("click", function () {
+            var eventId = confirmCancelBtn.getAttribute("data-event-id");
+            var reg = findRegistration(eventId);
+            if (!reg) return;
+
+            var wasWaitlist = reg.status === "Waitlisted";
+            reg.status = "Cancelled";
+
+            var ev = findEvent(eventId);
+            if (ev) {
+              if (wasWaitlist && ev.waitlistCount > 0) ev.waitlistCount -= 1;
+              if (!wasWaitlist && ev.registered > 0) ev.registered -= 1;
+            }
+
+            setBanner("ok", wasWaitlist
+              ? "Left waiting list for \"" + reg.title + "\"."
+              : "Cancelled registration for \"" + reg.title + "\". Your seat has been freed.");
+            window.location.hash = "#my-registrations";
+          });
+        }
+      }
+
+      var obsDrawer = document.getElementById("observer-drawer");
+      var obsTimerEl = document.getElementById("obs-timer");
+      var obsTaskEl = document.getElementById("obs-task");
+      var obsLapsEl = document.getElementById("obs-laps");
+      var timerInterval = null;
+      var timerStartMs = 0;
+      var elapsedMs = 0;
+      var laps = [];
+
+      function toggleObserver(forceOpen, instant) {
+        obsDrawer.classList.toggle("is-instant", !!instant);
+        var open = typeof forceOpen === "boolean" ? forceOpen : !obsDrawer.classList.contains("is-open");
+        obsDrawer.classList.toggle("is-open", open);
+        obsDrawer.setAttribute("aria-hidden", open ? "false" : "true");
+      }
+
+      function renderLaps() {
+        if (laps.length === 0) {
+          obsLapsEl.innerHTML = "<span>No task timings recorded yet.</span>";
+          return;
+        }
+        var items = laps.map(function (l) {
+          return '<span class="mono">' + esc(l.task) + ': <strong>' + esc(l.seconds) + 's</strong></span>';
+        }).join("");
+        obsLapsEl.innerHTML = items + '<button type="button" class="obs-btn obs-btn-ghost" id="obs-copy-btn">Copy times</button>';
+        var copyBtn = document.getElementById("obs-copy-btn");
+        if (copyBtn) {
+          copyBtn.addEventListener("click", function () {
+            var text = laps.map(function (l) { return l.task + ": " + l.seconds + "s"; }).join("\n");
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(text);
+              copyBtn.textContent = "Copied";
+            }
+          });
+        }
+      }
+
+      function resetTimer() {
+        if (timerInterval) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+        }
+        elapsedMs = 0;
+        obsTimerEl.textContent = "0.0s";
+      }
+
+      function resetSession() {
+        resetTimer();
+        laps = [];
+        renderLaps();
+        clearBanner();
+        state = createInitialState();
+        lastRoute = null;
+        lastDepth = 0;
+        if (window.location.hash === "#events" || window.location.hash === "") {
+          render();
+        } else {
+          window.location.hash = "#events";
+        }
+      }
+
+      document.getElementById("obs-start-btn").addEventListener("click", function () {
+        if (timerInterval) return;
+        timerStartMs = Date.now() - elapsedMs;
+        timerInterval = setInterval(function () {
+          elapsedMs = Date.now() - timerStartMs;
+          obsTimerEl.textContent = (elapsedMs / 1000).toFixed(1) + "s";
+        }, 100);
+      });
+
+      document.getElementById("obs-stop-btn").addEventListener("click", function () {
+        if (!timerInterval) return;
+        clearInterval(timerInterval);
+        timerInterval = null;
+        elapsedMs = Date.now() - timerStartMs;
+        var secs = (elapsedMs / 1000).toFixed(1);
+        obsTimerEl.textContent = secs + "s";
+        laps.push({ task: obsTaskEl.value, seconds: secs });
+        renderLaps();
+      });
+
+      document.getElementById("obs-reset-timer-btn").addEventListener("click", resetTimer);
+      document.getElementById("obs-reset-session-btn").addEventListener("click", resetSession);
+      document.getElementById("footer-reset-btn").addEventListener("click", resetSession);
+      document.getElementById("footer-obs-btn").addEventListener("click", function () { toggleObserver(undefined, false); });
+      document.getElementById("obs-close-btn").addEventListener("click", function () { toggleObserver(false, false); });
+
+      document.addEventListener("keydown", function (e) {
+        if (e.shiftKey && (e.key === "O" || e.key === "o")) {
+          var tag = (document.activeElement && document.activeElement.tagName) || "";
+          if (tag !== "INPUT" && tag !== "TEXTAREA") {
+            e.preventDefault();
+            toggleObserver(undefined, true);
+          }
+        }
+      });
+
+      window.addEventListener("hashchange", function () {
+        if (getRoute().indexOf("#event-") === 0) {
+          clearBanner();
+        }
+        render();
+      });
+
+      if (!window.location.hash) {
+        history.replaceState(null, "", "#events");
+      }
+      render();
+    })();
+  </script>
+</body>
+</html>

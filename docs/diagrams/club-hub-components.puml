@@ -1,0 +1,24 @@
+@startuml
+title Club Hub components
+
+component "clubhub-cli" as CLI
+component "clubhub_core" as Core
+component "clubhub_storage" as Storage
+
+interface EventRepository
+interface RegistrationRepository
+
+database "events.csv" as EventsCSV
+database "registrations.csv" as RegsCSV
+
+CLI ..> Core : uses
+
+Core --( EventRepository
+Core --( RegistrationRepository
+
+Storage -- EventRepository
+Storage -- RegistrationRepository
+
+Storage ..> EventsCSV : reads, writes
+Storage ..> RegsCSV : reads, writes
+@enduml

@@ -1,0 +1,14 @@
+@startuml
+title Registration life cycle
+
+[*] --> Registered : register [seat free]
+[*] --> Waitlisted : register [event full]
+
+Waitlisted --> Registered : seatFreed
+Waitlisted --> Cancelled : cancel [start - now >= 24 h]
+Registered --> Cancelled : cancel [start - now >= 24 h]
+Registered --> CheckedIn : checkIn
+
+CheckedIn --> [*]
+Cancelled --> [*]
+@enduml
