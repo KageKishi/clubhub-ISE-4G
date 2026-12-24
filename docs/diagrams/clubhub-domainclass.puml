@@ -1,0 +1,53 @@
+@startuml
+title Clubhub-DomainClass
+enum "RegistrationStatus" as E1 {
+  Registered
+  Cancelled
+  CheckedIn
+  Waitlisted
+}
+enum "ClubStatus" as E2 {
+  Pending
+  Approved
+  Rejected
+}
+class "Event" as E3 {
+  - id: int
+  - title: string
+  - start: sys_seconds
+  - location: string
+  - capacity: int
+  - description: string
+  + isInPast(now: sys_seconds): bool
+}
+class "Student" as E4 {
+  - studentId: string
+  - name: string
+  - email: string
+  - phone: string [0..1]
+  + hasPhone(): bool
+}
+class "Club" as E5 {
+  - id: int
+  - name: string
+  - description: string
+  - status: ClubStatus
+  + approve(): void
+  + reject(): void
+  + publish(e: Event): void
+}
+class "Registration" as E6 {
+  - id: int
+  - status: RegistrationStatus
+  - registeredAt: sys_seconds
+  + cancel(now: sys_seconds, eventStart: sys_seconds): void
+  + checkIn(): void
+  + promoteFromWaitlist(): void
+}
+E5 ..> E2
+E5 "1" *-- "0..*" E3 : publishes
+E4 "1" -- "0..*" E6 : makes
+E3 "1" -- "0..*" E6 : has
+E6 ..> E1
+E4 "0..*" -- "0..*" E5 : member of
+@enduml

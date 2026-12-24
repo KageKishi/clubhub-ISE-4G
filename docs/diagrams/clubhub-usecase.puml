@@ -1,0 +1,60 @@
+@startuml
+title Club Hub use cases
+left to right direction
+
+actor Student
+actor Organiser
+actor "Club Leader" as Leader
+actor Administrator as Admin
+actor "Email Service" as Email
+
+rectangle "ITC Club Hub" {
+  ' US-01
+  usecase "Register club" as RegisterClub
+  ' US-02
+  usecase "Approve or reject club" as ApproveClub
+  ' US-03, US-04
+  usecase "Manage club events" as ManageEvents
+  ' US-05
+  usecase "Browse published events" as BrowseEvents
+  ' US-06
+  usecase "Filter events by club or date" as FilterEvents
+  ' US-07
+  usecase "View and join club membership" as ManageMembership
+  ' US-08 succeeds; US-09 duplicate and US-10 past-event attempts are rejected alternatives.
+  usecase "Register for event" as RegisterEvent
+  usecase "Identify student" as IdentifyStudent
+  ' US-11
+  usecase "Cancel registration" as CancelRegistration
+  ' US-12 promotes the next student when a seat opens; US-13 joins the FIFO list.
+  usecase "Manage event waiting list" as ManageWaitingList
+  ' US-14
+  usecase "Receive event reminder" as ReceiveReminder
+  ' US-15 check-in; US-16 duplicate attempts are rejected.
+  usecase "Check in student" as CheckInStudent
+  ' US-17
+  usecase "View event attendance" as ViewAttendance
+  ' US-18
+  usecase "Generate monthly attendance report" as MonthlyReport
+  usecase "Purge expired attendance data" as PurgeAttendance
+}
+
+Leader -- RegisterClub
+Admin -- ApproveClub
+Leader -- ManageEvents
+Student -- BrowseEvents
+Student -- FilterEvents
+Student -- ManageMembership
+Student -- RegisterEvent
+Student -- CancelRegistration
+Student -- ManageWaitingList
+Student -- ReceiveReminder
+Email -- ReceiveReminder
+Organiser -- CheckInStudent
+Organiser -- ViewAttendance
+Admin -- MonthlyReport
+Admin -- PurgeAttendance
+
+RegisterEvent ..> IdentifyStudent : <<include>>
+ManageWaitingList ..> RegisterEvent : <<extend>> [event is full]
+@enduml
