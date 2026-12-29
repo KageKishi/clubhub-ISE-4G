@@ -409,7 +409,7 @@ Scenario: Purge attendance older than 12 months
 | Small       | It fits in one sprint and excludes waiting-list promotion and attendance reporting.                 | It handles one cancellation operation and delegates wait-list promotion to US-12.                                                 | It contains one lookup, status update, and timestamp save; reporting is US-17.                |
 | Testable    | It has observable scenarios for success and full capacity with remaining capacity as the result.    | It has boundary scenarios for before, exactly at, and after the deadline.                                                         | It has observable results for successful check-in and not-registered rejection.               |
 
-## Coverage check
+## Coverage check`
 
 | Role / rule                                   | Covered by story IDs       | Gap / action                                |
 | --------------------------------------------- | -------------------------- | ------------------------------------------- |
