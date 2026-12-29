@@ -1,33 +1,32 @@
-# Lab-06 · UML and C++ starter
+# Lab-06 · UML models (v1.0, 2026-12-29)
 
-This starter provides the domain headers, repository interfaces, registration
-state-transition rules, and an optional GoogleTest target. The UML sources,
-including the monthly-report challenge diagrams, are in
-[`docs/diagrams`](../docs/diagrams/README.md).
+The diagrams are drawn on `gicitc.com` (version `"Lab-06 v1.0"` of each); their files are in [docs/diagrams](../docs/diagrams/README.md).
 
-Build the core library:
+| Diagram or file                                                                                                                                                                                                                                                                                                                               | Content                                                                             | Led by         |
+| --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- | -------------- |
+| `Club Hub use cases` ([`clubhub-usecase.puml`](../docs/diagrams/clubhub-usecase.puml), [`Clubhub-UseCase.svg`](../docs/diagrams/Clubhub-UseCase.svg))                                                                                                                                                                                         | Actors and goals, `include` and `extend` relationships                              | PO             |
+| [`lab06/use-case-notes.md`](use-case-notes.md)                                                                                                                                                                                                                                                                                                | Justification for `include`/`extend` and use-case-to-story table                    | PO             |
+| `Club Hub domain classes` ([`clubhub-domainclass.puml`](../docs/diagrams/clubhub-domainclass.puml), [`Clubhub-DomainClass.svg`](../docs/diagrams/Clubhub-DomainClass.svg))                                                                                                                                                                    | Domain entities, attributes, associations, and multiplicities                       | Architect      |
+| [`lab06/consistency.md`](consistency.md)                                                                                                                                                                                                                                                                                                      | Bidirectional diagram-to-C++ consistency table and generator comparison             | Developer      |
+| `Register for an event` ([`register-for-an-event.puml`](../docs/diagrams/register-for-an-event.puml), [`Clubhub-RegisterForAnEvent.svg`](../docs/diagrams/Clubhub-RegisterForAnEvent.svg)) | Sequence diagram for event registration and waitlisting | Architect |
+| `Check-in at the door` ([`check-in-at-the-door.puml`](../docs/diagrams/check-in-at-the-door.puml), [`Clubhub-Check-in-door.svg`](../docs/diagrams/Clubhub-Check-in-door.svg)) | Activity diagram for event check-in | Architect |
+| `Registration life cycle` ([`registration-life-cycle.puml`](../docs/diagrams/registration-life-cycle.puml), [`Clubhub-registration-lifecycle.svg`](../docs/diagrams/Clubhub-registration-lifecycle.svg)) | State machine for `Registration` states, events, and guards | Developer |
+| [`lab06/state-table.md`](state-table.md)                                                                                                                                                                                                                                                                                                      | State transition table matching `Registration life cycle` cell by cell              | Developer      |
+| [`include/clubhub/registration_rules.hpp`](../include/clubhub/registration_rules.hpp), [`src/registration_rules.cpp`](../src/registration_rules.cpp), [`src/registration.cpp`](../src/registration.cpp)                                                                                                                                       | `Trigger`, `IllegalTransition`, `toString`, `next`, and `Registration` integration  | Developer      |
+| [`tests/registration_rules_test.cpp`](../tests/registration_rules_test.cpp)                                                                                                                                                                                                                                                                   | GoogleTest suite (4 legal transitions, 3 illegal transitions, 1 24-hour guard test) | QA / Developer |
+| `Monthly report` ([`monthly-report.puml`](../docs/diagrams/monthly-report.puml)), `Monthly report classes` ([`monthly-report-classes.puml`](../docs/diagrams/monthly-report-classes.puml)), `Club Hub components` ([`club-hub-components.puml`](../docs/diagrams/club-hub-components.puml)), [`lab06/challenge/notes.md`](challenge/notes.md) | Challenge diagrams and architectural design notes                                   | Architect      |
 
-```sh
-cmake -S . -B build
-cmake --build build
-```
+## Inputs reused
 
-Build and run the registration-rule tests (requires fetching GoogleTest):
+| Input                        | Version / commit |
+| ---------------------------- | ---------------- |
+| `lab05/srs.md`               | `7b6ddde`        |
+| `lab05/requirements.md`      | `7b6ddde`        |
+| `lab05/user-stories.md`      | `7b6ddde`        |
+| `lab05/use-case-register.md` | `7b6ddde`        |
 
-```sh
-cmake -S . -B build -DBUILD_TESTING=ON
-cmake --build build
-ctest --test-dir build --output-on-failure
-```
+## Change log
 
-## Starter files
-
-| Area | Files |
-|------|-------|
-| Domain model | `include/clubhub/club.hpp`, `event.hpp`, `student.hpp`, `registration.hpp` |
-| Repository and service interfaces | `include/clubhub/event_repository.hpp`, `registration_repository.hpp`, `registration_service.hpp` |
-| Registration lifecycle | `include/clubhub/registration_rules.hpp`, `src/registration_rules.cpp`, `tests/registration_rules_test.cpp` |
-| Implementations | `src/club.cpp`, `src/registration.cpp` |
-
-The CLI, persistence adapters, and monthly-report implementation are not part
-of this starter.
+| Date       | Change                                                             | Reason |
+| ---------- | ------------------------------------------------------------------ | ------ |
+| 2026-12-29 | Lab-06 models, state table, registration rules, and README created | Lab-06 |
