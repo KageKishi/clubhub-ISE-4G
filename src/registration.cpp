@@ -16,7 +16,7 @@ Registration::Registration(int id, int eventId, std::string studentId,
 
 void Registration::cancel(std::chrono::sys_seconds now,
                           std::chrono::sys_seconds eventStart) {
-    if (now >= eventStart - std::chrono::hours{24}) {
+    if (eventStart - now < std::chrono::hours{24}) {
         throw RegistrationError("Cancellation closes 24 hours before the event");
     }
     status_ = next(status_, Trigger::Cancel);

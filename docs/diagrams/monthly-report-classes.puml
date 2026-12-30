@@ -1,4 +1,4 @@
-@startuml
+@startuml monthly_report_classes
 title Monthly report classes
 
 interface EventRepository {
@@ -14,14 +14,11 @@ interface RegistrationRepository {
 }
 
 class ReportService {
-  - events_: EventRepository&
-  - registrations_: RegistrationRepository&
   + monthlyReport(month: year_month): MonthlyReport
 }
 
 class MonthlyReport {
   - month: year_month
-  - rows: vector<ClubActivity>
 }
 
 class ClubActivity {

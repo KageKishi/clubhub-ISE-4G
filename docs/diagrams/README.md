@@ -1,16 +1,16 @@
 # Club Hub UML Diagrams (`Lab-06 v1.0`)
 
-This folder holds the PlantUML sources (`.puml`) for Lab-06, ready to import into `gicitc.com` (**Import a diagram from text**). After checking **To fix** is empty and saving version `Lab-06 v1.0` on `gicitc.com`, download the exported `.zip` from the site and extract it here so that each diagram has both its `.puml` source and exported `.svg` image alongside the site-generated index.
+This folder holds the PlantUML sources (`.puml`) and exported SVGs (`.svg`) for Lab-06. After making any edit to a `.puml` file, re-import or update it on `gicitc.com`, confirm the **Check** tab has nothing under **To fix**, save version `Lab-06 v1.0`, and re-export the `.svg`.
 
 ## Core Diagrams
 
-| Task | Diagram Title             | Source                                                         |
-| ---- | ------------------------- | -------------------------------------------------------------- |
-| 1    | `Club Hub use cases`      | [`club-hub-use-cases.puml`](club-hub-use-cases.puml)           |
-| 2    | `Club Hub domain classes` | [`club-hub-domain-classes.puml`](club-hub-domain-classes.puml) |
-| 4    | `Register for an event`   | [`register-for-an-event.puml`](register-for-an-event.puml)     |
-| 4    | `Check-in at the door`    | [`check-in-at-the-door.puml`](check-in-at-the-door.puml)       |
-| 5    | `Registration life cycle` | [`registration-life-cycle.puml`](registration-life-cycle.puml) |
+| Task | Diagram Title             | Source                                                     | Exported SVG                                                               |
+| ---- | ------------------------- | ---------------------------------------------------------- | -------------------------------------------------------------------------- |
+| 1    | `Club Hub use cases`      | [`clubhub-usecase.puml`](clubhub-usecase.puml)             | [`Clubhub-UseCase.svg`](Clubhub-UseCase.svg)                               |
+| 2    | `Club Hub domain classes` | [`clubhub-domainclass.puml`](clubhub-domainclass.puml)     | [`Clubhub-DomainClass.svg`](Clubhub-DomainClass.svg)                       |
+| 4    | `Register for an event`   | [`register-for-an-event.puml`](register-for-an-event.puml) | [`Clubhub-RegisterForAnEvent.svg`](Clubhub-RegisterForAnEvent.svg)         |
+| 4    | `Check-in at the door`    | [`check-in-at-the-door.puml`](check-in-at-the-door.puml)   | [`Clubhub-Check-in-door.svg`](Clubhub-Check-in-door.svg)                   |
+| 5    | `Registration life cycle` | [`registration-life-cycle.puml`](registration-life-cycle.puml) | [`Clubhub-registration-lifecycle.svg`](Clubhub-registration-lifecycle.svg) |
 
 ## Challenge Diagrams
 

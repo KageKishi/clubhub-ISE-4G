@@ -56,5 +56,5 @@ Admin -- MonthlyReport
 Admin -- PurgeAttendance
 
 RegisterEvent ..> IdentifyStudent : <<include>>
-ManageWaitingList ..> RegisterEvent : <<extend>> [event is full]
+ManageWaitingList ..> RegisterEvent : <<extend>>
 @enduml

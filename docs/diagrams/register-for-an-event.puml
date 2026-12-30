@@ -19,7 +19,10 @@ RR --> RS : optional<Registration>
 RS -> RR : countActive(eventId)
 RR --> RS : int
 
-alt already registered
+alt event not found or in the past (BR-04)
+  RS --> CLI : throw RegistrationError
+  CLI --> S : "Event is unavailable or has started"
+else already registered
   RS --> CLI : throw RegistrationError
   CLI --> S : "You are already registered"
 else event is full

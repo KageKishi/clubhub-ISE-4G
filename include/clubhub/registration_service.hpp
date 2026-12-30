@@ -16,6 +16,9 @@ public:
 
     Registration registerStudent(const std::string& studentId, int eventId,
                                  std::chrono::sys_seconds now);
+    void cancel(int registrationId, std::chrono::sys_seconds now,
+                std::chrono::sys_seconds eventStart);
+    void checkIn(int registrationId);
 
 private:
     EventRepository& events_;

@@ -1,5 +1,5 @@
-@startuml
-title Clubhub-DomainClass
+@startuml clubhub-domainclass
+title Club Hub domain classes
 enum "RegistrationStatus" as E1 {
   Registered
   Cancelled
