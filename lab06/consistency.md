@@ -1,4 +1,4 @@
-# Lab-06 · Domain Model to C++ Consistency Check
+git # Lab-06 · Domain Model to C++ Consistency Check
 
 Bidirectional check between [`docs/diagrams/clubhub-domainclass.puml`](../docs/diagrams/clubhub-domainclass.puml) (`Clubhub-DomainClass`) and the C++20 headers in `include/clubhub/`.
 
