@@ -14,8 +14,8 @@ This folder holds the PlantUML sources (`.puml`) and exported SVGs (`.svg`) for 
 
 ## Challenge Diagrams
 
-| Task      | Diagram Title            | Source                                                                                  |
-| --------- | ------------------------ | --------------------------------------------------------------------------------------- |
-| Challenge | `Monthly report`         | [`monthly-report.puml`](monthly-report.puml)                                            |
-| Challenge | `Monthly report classes` | [`monthly-report-classes.puml`](monthly-report-classes.puml)                            |
-| Challenge | `Club Hub components`    | [`club-hub-components.puml`](club-hub-components.puml) *(draw in editor on gicitc.com)* |
+| Task      | Diagram Title            | Source                                                         | Exported SVG                                                 |
+| --------- | ------------------------ | -------------------------------------------------------------- | ------------------------------------------------------------ |
+| Challenge | `Monthly report`         | [`monthly-report.puml`](monthly-report.puml)                   | [`monthly-report.svg`](monthly-report.svg)                   |
+| Challenge | `Monthly report classes` | [`monthly-report-classes.puml`](monthly-report-classes.puml)   | [`monthly-report-classes.svg`](monthly-report-classes.svg)   |
+| Challenge | `Club Hub components`    | [`club-hub-components.puml`](club-hub-components.puml)         | [`club-hub-components.svg`](club-hub-components.svg)         |
