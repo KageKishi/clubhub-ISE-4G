@@ -13,8 +13,7 @@ RepS -> ER : findByMonth(yearMonth)
 ER --> RepS : vector<Event>
 
 opt no events this month
-  RepS --> CLI : MonthlyReport(empty)
-  CLI --> Admin : "No events held this month (attendance: n/a)"
+  RepS -> RepS : return empty MonthlyReport
 end
 
 loop for each event in month
@@ -23,5 +22,5 @@ loop for each event in month
 end
 
 RepS --> CLI : MonthlyReport
-CLI --> Admin : Print per-club summary table
+CLI --> Admin : Print per-club summary table (or "No events held this month")
 @enduml

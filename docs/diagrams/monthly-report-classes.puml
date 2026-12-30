@@ -1,4 +1,4 @@
-@startuml monthly_report_classes
+@startuml
 title Monthly report classes
 
 interface EventRepository {
@@ -27,7 +27,7 @@ class ClubActivity {
   - eventsHeld: int
   - registrations: int
   - checkIns: int
-  + attendanceRate(): optional<double>
+  + attendanceRate(): double [0..1]
 }
 
 ReportService ..> EventRepository : queries
