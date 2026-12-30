@@ -16,8 +16,8 @@ CLI ..> Core : uses
 Core --( EventRepository
 Core --( RegistrationRepository
 
-Storage -- EventRepository
-Storage -- RegistrationRepository
+Storage --( EventRepository
+Storage --( RegistrationRepository
 
 Storage ..> EventsCSV : reads, writes
 Storage ..> RegsCSV : reads, writes
